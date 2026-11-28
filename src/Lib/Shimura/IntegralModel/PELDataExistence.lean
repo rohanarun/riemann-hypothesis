@@ -462,6 +462,47 @@ structure IsSafeGoodPEL (d n : ℕ) {E : Type} [Field E] [CMBase E]
   /-- The data are good at every place that is safe for the level. -/
   isGoodAt_of_isSafe : ∀ w : FinPlace E, IsSafe 𝔑 w → D.IsGoodAt w.asIdeal
 
+/-- For `β = (1 + √(-d)) / 2` in `𝓞 E`, `star β = 1 - β`. -/
+private lemma star_beta_eq_one_sub {d : ℕ} {E : Type} [Field E] [CMBase E] [HasQuadSubfield d E] :
+    let β : 𝓞 E := algebraMap (𝓞 (QuadField d)) (𝓞 E) (betaK d)
+    star β = 1 - β := by
+  let incl : QuadField d →+* E := algebraMap (QuadField d) E
+  let β : 𝓞 E := algebraMap (𝓞 (QuadField d)) (𝓞 E) (betaK d)
+  have hβ : (β : E) = incl ((1 + sqrtNegD d) / 2) := rfl
+  exact eq_sub_iff_add_eq.mpr <| by
+    apply RingOfIntegers.ext
+    have hq : star ((1 + sqrtNegD d) / 2) + (1 + sqrtNegD d) / 2 = 1 := by
+      rw [star_div₀, star_add, star_one, star_sqrtNegD, star_ofNat]
+      ring
+    have haddO (x y : 𝓞 E) :
+        algebraMap (𝓞 E) E (x + y) = algebraMap (𝓞 E) E x + algebraMap (𝓞 E) E y :=
+      (algebraMap (𝓞 E) E).map_add' x y
+    have hadd (x y : QuadField d) : incl (x + y) = incl x + incl y := incl.map_add' x y
+    have hone : incl 1 = 1 := incl.map_one'
+    rw [RingOfIntegers.coe_eq_algebraMap (star β + β), haddO,
+      ← RingOfIntegers.coe_eq_algebraMap (star β), ← RingOfIntegers.coe_eq_algebraMap β,
+      coe_star_ringOfIntegers, hβ, ← map_star_CM, ← hadd, hq, hone]
+    exact ((RingOfIntegers.coe_eq_algebraMap 1).trans (algebraMap (𝓞 E) E).map_one').symm
+
+/-- When `(Φ v).comp incl ≠ (Φ v₀).comp incl` on `QuadField d`, `Φ v β` equals
+`Φ v₀ (star β)`. -/
+private lemma emb_beta_eq_of_ne_v0 {d : ℕ} {E : Type} [Field E] [CMBase E]
+    [HasQuadSubfield d E] {v : InfinitePlace E}
+    (h_ne : (Φ v).comp (algebraMap (QuadField d) E) ≠ (Φ v₀).comp (algebraMap (QuadField d) E)) :
+    let β : 𝓞 E := algebraMap (𝓞 (QuadField d)) (𝓞 E) (betaK d)
+    (Φ v) (β : E) = (Φ v₀) (star (β : E)) := by
+  let incl : QuadField d →+* E := algebraMap (QuadField d) E
+  let β : 𝓞 E := algebraMap (𝓞 (QuadField d)) (𝓞 E) (betaK d)
+  have hβ : (β : E) = incl ((1 + sqrtNegD d) / 2) := rfl
+  -- Two distinct embeddings of the quadratic field `QuadField d` are conjugate.
+  have hc := DFunLike.congr_fun (conjugate_comp_eq_of_comp_ne h_ne)
+    (star ((1 + sqrtNegD d) / 2))
+  rw [hβ, ← map_star_CM incl]
+  change ((Φ v).comp incl) _ = ((Φ v₀).comp incl) _
+  rw [← hc]
+  change (Φ v) (incl _) = starRingEnd ℂ ((Φ v) (incl (star _)))
+  rw [← Complex.star_def, ← map_star_complex (Φ v), ← map_star_CM incl, star_star]
+
 /-- Let the CM type of `E` pick, at every infinite place `v ≠ v₀`, an embedding whose restriction to
 `QuadField d` differs from that of `Φ v₀`. Then for a finite set `B` of places some `N ≠ 0` lies in
 no place of `B`, and every nonzero level `𝔑` divisible by `N` carries PEL data of rank `n` that are
@@ -479,21 +520,7 @@ private lemma exists_forall_dvd_exists_isSafeGoodPEL (n : ℕ) {d : ℕ} {E : Ty
   -- to the norms of the places in `B`.
   let incl : QuadField d →+* E := algebraMap (QuadField d) E
   let β : 𝓞 E := algebraMap (𝓞 (QuadField d)) (𝓞 E) (betaK d)
-  have hβ : (β : E) = incl ((1 + sqrtNegD d) / 2) := rfl
-  have h_star : star β = 1 - β := eq_sub_iff_add_eq.mpr <| by
-    apply RingOfIntegers.ext
-    have hq : star ((1 + sqrtNegD d) / 2) + (1 + sqrtNegD d) / 2 = 1 := by
-      rw [star_div₀, star_add, star_one, star_sqrtNegD, star_ofNat]
-      ring
-    have haddO (x y : 𝓞 E) :
-        algebraMap (𝓞 E) E (x + y) = algebraMap (𝓞 E) E x + algebraMap (𝓞 E) E y :=
-      (algebraMap (𝓞 E) E).map_add' x y
-    have hadd (x y : QuadField d) : incl (x + y) = incl x + incl y := incl.map_add' x y
-    have hone : incl 1 = 1 := incl.map_one'
-    rw [RingOfIntegers.coe_eq_algebraMap (star β + β), haddO,
-      ← RingOfIntegers.coe_eq_algebraMap (star β), ← RingOfIntegers.coe_eq_algebraMap β,
-      coe_star_ringOfIntegers, hβ, ← map_star_CM, ← hadd, hq, hone]
-    exact ((RingOfIntegers.coe_eq_algebraMap 1).trans (algebraMap (𝓞 E) E).map_one').symm
+  have h_star : star β = 1 - β := star_beta_eq_one_sub
   obtain ⟨r₀, h_pad⟩ : ∃ r₀ : ℕ, ∀ r ≥ r₀, HasPadding E r 1 ∧ HasPadding E r β :=
     ((eventually_hasPadding 1).and (eventually_hasPadding β)).exists_forall_of_atTop
   let s : ℕ := (r₀ + B.sup FinPlace.q + 2)!
@@ -538,10 +565,6 @@ private lemma exists_forall_dvd_exists_isSafeGoodPEL (n : ℕ) {d : ℕ} {E : Ty
     apply Submodule.torsionBy_le_torsionBy_of_dvd _ _
       ((mul_dvd_mul_right (pow_dvd_pow r hl.step) (Nat.card T)).natCast.trans hN)
     simpa [-cast_mul, cast_smul_eq_nsmul, mul_nsmul] using nsmul_relIndex_mem ⊥ ht
-  -- Two distinct embeddings of the quadratic field `QuadField d` are conjugate.
-  have h_conj (v : InfinitePlace E) (hv : v ≠ v₀) :
-      ComplexEmbedding.conjugate ((Φ v).comp incl) = (Φ v₀).comp incl :=
-    conjugate_comp_eq_of_comp_ne (h_restrict v hv)
   obtain ⟨h_pad_one, h_pad_beta⟩ := h_pad r (by omega)
   let D : PEL E :=
     { β, level := 𝔑, paddedNorm := r, dualTorsion := T, ξ := r ^ 2 * ξ, rank := n
@@ -559,13 +582,7 @@ private lemma exists_forall_dvd_exists_isSafeGoodPEL (n : ℕ) {d : ℕ} {E : Ty
       hasPadding_beta := h_pad_beta
       xi_im_pos v := by simpa [sq, re_Φ_eq_zero_of_star_eq_neg hξ_star] using hξ_im v
       xi_re_eq_zero v := by simp [sq, re_Φ_eq_zero_of_star_eq_neg hξ_star]
-      emb_beta_eq_of_ne v hv := by
-        have hc := DFunLike.congr_fun (h_conj v hv) (star ((1 + sqrtNegD d) / 2))
-        rw [hβ, ← map_star_CM incl]
-        change ((Φ v).comp incl) _ = ((Φ v₀).comp incl) _
-        rw [← hc]
-        change (Φ v) (incl _) = starRingEnd ℂ ((Φ v) (incl (star _)))
-        rw [← Complex.star_def, ← map_star_complex (Φ v), ← map_star_CM incl, star_star]
+      emb_beta_eq_of_ne v hv := emb_beta_eq_of_ne_v0 (h_restrict v hv)
       emb_star_beta_ne := fun h ↦ by
         rw [hβ, ← map_star_CM incl] at h
         have hq : star ((1 + sqrtNegD d) / 2) = (1 + sqrtNegD d) / 2 :=
