@@ -352,18 +352,18 @@ lemma eventually_span_coordSection {k F ι : Type} [CommRing k] [IsNoetherianRin
     rw [← range_comp']
     exact (span_eval_coordSection_pow_eq_formSpan h ξ i).ge
   refine eq_top_iff'.2 fun ⟨t, ht, _⟩ ↦ ?_
-  suffices h_form : t (fun _ ↦ i) B ξ ∈ formSpan k x m from
-    (apply_mem_span_image_iff_mem_span ev_inj).1 (h_forms h_form)
   -- By saturation it is enough that for each `j` some `t(ξ) * x j ^ N` is a form.
-  refine h_sat _ fun j ↦ ?_
-  by_cases h_zero : N.transition i j _ ζ = 0
-  · -- At such `j` we have `x j = 0`.
-    exact ⟨1, by simp [hx, h_zero]⟩
-  -- Otherwise `x j` is a unit, so `ξ` lies in the chart `j` as well.
-  have hx_unit : IsUnit (x j) := by simpa only [hx] using (Ne.isUnit h_zero).map φ.hom
-  have hj : LandsIn ξ ((N.pull p).opens j) :=
-    ((hN'.isLinearSystem.isHomogeneousCoords_transition hi).landsIn_iff_isUnit j).mpr hx_unit
-  exact exists_mul_pow_mem_formSpan_of_isSection hN' ht rfl hi hj
+  have h_form : t (fun _ ↦ i) B ξ ∈ formSpan k x m := by
+    refine h_sat _ fun j ↦ ?_
+    by_cases h_zero : N.transition i j _ ζ = 0
+    · -- At such `j` we have `x j = 0`.
+      exact ⟨1, by simp [hx, h_zero]⟩
+    -- Otherwise `x j` is a unit, so `ξ` lies in the chart `j` as well.
+    have hx_unit : IsUnit (x j) := by simpa only [hx] using (Ne.isUnit h_zero).map φ.hom
+    have hj : LandsIn ξ ((N.pull p).opens j) :=
+      ((hN'.isLinearSystem.isHomogeneousCoords_transition hi).landsIn_iff_isUnit j).mpr hx_unit
+    exact exists_mul_pow_mem_formSpan_of_isSection hN' ht rfl hi hj
+  exact (apply_mem_span_image_iff_mem_span ev_inj).1 (h_forms h_form)
 
 end SerreSaturation
 
