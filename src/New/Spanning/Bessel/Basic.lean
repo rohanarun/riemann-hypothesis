@@ -85,8 +85,8 @@ lemma besselLength_nonneg (y : 𝔰.G₁) : 0 ≤ besselLength y :=
 norm at most ρ. -/
 def frameBox (ρ : ℝ) : Set 𝔰.G₁ := {y : 𝔰.G₁ | ∀ a : Fin (𝔰.ϱ + 1), ‖frameVector y a‖ ≤ ρ}
 
-@[fun_prop]
 /-- Evaluating `frameVector y a` at index `a` is continuous in `y : 𝔰.G₁`. -/
+@[fun_prop]
 lemma continuous_frameVector : Continuous fun y : 𝔰.G₁ ↦ frameVector y a := by
   fun_prop [frameVector]
 
