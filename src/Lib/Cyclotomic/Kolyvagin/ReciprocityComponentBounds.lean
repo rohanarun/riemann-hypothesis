@@ -277,9 +277,10 @@ private lemma two_smul_apply_eq_zero_of_isComplexConj
   simpa [apply_mul_of_mem_vanishingCocycles hx, hx_tors, two_smul,
     cyclotomicPowDirichlet_smul_eq_self σ.prop] using h_val
 
-/-- For `x ∈ component l e ψ ν` killed by `m` and `lam : QuotSpan _ →+ QZ`, build the
-`QZChar` on `cycloGalGroup (N * m)` for `g ↦ lam ((2 * (a ^ e - 1) : O) • x g)`,
-vanishing on complex conjugations, decomposition groups above `l`, and every inertia group. -/
+/-- For a cocycle `x` in `component l e ψ ν` killed by `m` and a homomorphism
+`lam : QuotSpan _ →+ QZ`, the map `g ↦ lam ((2 * (a ^ e - 1) : O) • x g)` defines a
+character on `cycloGalGroup (N * m)` that is `m`-torsion, vanishes on complex conjugations,
+and vanishes on every inertia group. -/
 private lemma exists_qzChar_of_mem_component {a : ℕ} (ha : l.Coprime a) (ha_one : a ≡ 1 [MOD N])
     {x : Gal(Ω/ℚ) → QuotSpan ((l : O) ^ ν)} (hx : x ∈ component l e ψ ν)
     (hx_tors : ∀ g : Gal(Ω/ℚ), m • x g = 0)
@@ -287,8 +288,6 @@ private lemma exists_qzChar_of_mem_component {a : ℕ} (ha : l.Coprime a) (ha_on
     ∃ χ : QZChar (cycloGalGroup (N * m)),
       m • χ = 0 ∧
       (∀ (σ : cycloGalGroup (N * m)), IsComplexConj σ → χ.val σ = 0) ∧
-      (∀ (A : ClosurePlace), A.valuation l < 1 → ∀ g : cycloGalGroup (N * m),
-        (g : Gal(Ω/ℚ)) ∈ decompGroup Gal(Ω/ℚ) A → χ.val g = 0) ∧
       (∀ {A : ClosurePlace} {t : FinPlace ℚ}, IsPlaceOver A t →
         ∀ g : cycloGalGroup (N * m), g ∈ inertiaGroup (cycloGalGroup (N * m)) A →
           χ.val g = 0) ∧
@@ -321,7 +320,7 @@ private lemma exists_qzChar_of_mem_component {a : ℕ} (ha : l.Coprime a) (ha_on
     rcases (A.valuation_le_one l).eq_or_lt with h | h
     · simp [χ, apply_eq_zero_of_mem_inertiaGroup_of_valuation_eq_one hx hA h g.prop hg]
     · exact h_dec A h g (IsFrob.mem_decompGroup hg)
-  exact ⟨χ, h_tors, h_conj, h_dec, h_unram, fun _ ↦ rfl⟩
+  exact ⟨χ, h_tors, h_conj, h_unram, fun _ ↦ rfl⟩
 
 /-- Artin reciprocity over `K = ℚ(μ_{N m})` at a prime `q ≡ 1 mod N m`, with `φ` a Frobenius at `B`
 above `q`. The space `component l e ψ ν` consists of cocycles `Gal(Ω/ℚ) → O/l^ν` for `(cyc^e ψ)⁻¹`
@@ -372,8 +371,13 @@ lemma artin_reciprocity_of_mem_component {a : ℕ} (ha : l.Coprime a) (ha_one : 
   · change ordRat ℚ B (unitsRep (s u) (ofBase G Ω (Additive.ofMul y) : DiscreteUnits Ω)) =
       -((w u).valuation F y).log
     simpa [split, ← (conj_over u).ordRat_smul (s u)] using (hw u).ordRat_ofBase (Γ := G) y
-  obtain ⟨χ, torsion, conj_zero, dec_zero, unramified, hχ_val⟩ :=
+  obtain ⟨χ, torsion, conj_zero, unramified, hχ_val⟩ :=
     exists_qzChar_of_mem_component ha ha_one hx hx_tors lam
+  have dec_zero (A : ClosurePlace) (hA : A.valuation l < 1) (g : G)
+      (hg : (g : Gal(Ω/ℚ)) ∈ decompGroup Gal(Ω/ℚ) A) : χ.val g = 0 := by
+    rw [hχ_val]
+    simp [d, mul_smul,
+      pow_sub_one_smul_apply_eq_zero_of_mem_decompGroup ha ha_one hx hx_tors hA g.prop hg]
   -- The places `w u` are all the places of `F` above `q`.
   have unit_q (t : FinPlace F) (ht : t ∉ Set.range w) : (placeOver t).valuation v.q = 1 :=
     eq_of_le_of_not_lt (by simp) fun h ↦ ht (mem_range_of_valuation_lt_one over_v hB hs hw h)

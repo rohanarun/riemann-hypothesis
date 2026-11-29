@@ -315,6 +315,7 @@ lemma New.Period.exists_uniform_trace_sum_eq_jump {p : ℕ} [ThePrime p] (Γ : T
   have he_ne_zero : algebraMap Amax BdR e ≠ 0 :=
     (algebraMap_apply _ Bmax BdR e).trans_ne (he_unit.map _).ne_zero
   -- `O` is the map `Amax ⊗ R → BdRPlus`; `κ` bounds the denominators of preimages under `O`.
+  -- `O` is the map `Amax ⊗ R → BdRPlus`.
   set O : TensorProduct ℤ_[p] Amax R →ₐ[Amax] BdRPlus :=
     (toAlgHom ℤ_[p] R BdRPlus).liftEquiv ℤ_[p] Amax R BdRPlus
   obtain ⟨κ, hκ, h_bound⟩ := exists_norm_thetaBdR_mul_le R he_ne_zero
