@@ -1,9 +1,11 @@
 module
 
-public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient -- shake: keep (needed public by an exposed definition)
+public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient -- shake: keep (needed public by
+an exposed definition)
 import Mathlib.Topology.Algebra.Group.Units
 import Lib.General.Measure.HaarNormalisation
-public import Mathlib.Topology.Algebra.Star.Unitary -- shake: keep (needed public by an exposed definition)
+public import Mathlib.Topology.Algebra.Star.Unitary -- shake: keep (needed public by an exposed
+definition)
 public import Lib.Weil.MixedModel.NamedData
 public import Lib.Adelic.Unitary.GramMatrix
 public import Lib.Weil.DualPair.Kronecker
@@ -93,10 +95,10 @@ section
 
 variable {E : Type*} [Field E] [NumberField E] [NumberField.IsCMField E]
 
-omit [Fintype n] [Fintype n'] [NumberField.IsCMField E] in
 /-- Over the adeles of the field E, let `stdForm E s` be the diagonal matrix that is diag(s) at the
 infinite places and the identity at the finite ones. The standard form of the product signs on
 n′ × n is the Kronecker product of that of s′ and the transpose of that of s. -/
+omit [Fintype n] [Fintype n'] [NumberField.IsCMField E] in
 @[simp]
 lemma stdForm_homSigns : stdForm E (homSigns s s') = stdForm E s' ⊗ₖ (stdForm E s)ᵀ := by
   simp [stdForm, pairSign, diagonal_kronecker_diagonal, Pi.mul_def]
