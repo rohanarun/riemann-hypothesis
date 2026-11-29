@@ -161,14 +161,14 @@ theorem three_mul_divisorConstant_le {P : Parameters} (D : Data P) {N ℓ : ℕ}
       push_cast
       ring
 
-/-- Characterize membership in the orbit range of `fun i : ZMod (orderOf c) ↦ c ^ i.val * τ`
-along powers of `D.placeOfInt (-p)` times `τ`. -/
+/-- Characterize membership in the orbit range along powers of `c = D.placeOfInt (-p) ^ o`
+times `τ`. -/
 private lemma mem_range_orbit_iff {P : Parameters} {p : ℕ} (D : Data P)
-    [Fact p.Prime] [PadicPlace p] {τ σ : D.Φ} :
-    σ ∈ Set.range (fun i : ZMod (orderOf (D.placeOfInt (-p) ^ D.o₀ p)) ↦
-        (D.placeOfInt (-p) ^ D.o₀ p) ^ i.val * τ) ↔
+    [Fact p.Prime] [PadicPlace p] (c : D.Φ) (hc : c = D.placeOfInt (-p) ^ D.o₀ p)
+    {τ σ : D.Φ} :
+    σ ∈ Set.range (fun i : ZMod (orderOf c) ↦ c ^ i.val * τ) ↔
       ∃ k : ℕ, D.placeOfInt (-p) ^ (D.o₀ p * k) * τ = σ := by
-  simp [natCast_zmod_surjective.exists, pow_mul]
+  simp [natCast_zmod_surjective.exists, hc, pow_mul]
 
 /-- For an inert prime `p` and an a-place `τ`, the a-places inducing the same prime as `τ`
 or its conjugate form one orbit. Its step is the `o₀`-th power of the place named by `-p`,
@@ -196,7 +196,7 @@ theorem exists_orbit_of_mem_aPlaces {P : Parameters} {p : ℕ} (D : Data P) [Fac
       simp_all [o, aPlaces, o₀, orderOf_dvd_iff_pow_eq_one]
     have h_range : σ ∈ Set.range (fun i : ZMod (orderOf c) ↦ c ^ i.val * τ) ↔
         ∃ k : ℕ, D.placeOfInt (-p) ^ (o * k) * τ = σ :=
-      mem_range_orbit_iff (D := D) (τ := τ) (σ := σ)
+      mem_range_orbit_iff D c rfl
     rw [h_range, inducedPlace_eq_or_star_iff h_inert]
     constructor
     · rintro ⟨k, rfl⟩
