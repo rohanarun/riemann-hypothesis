@@ -198,6 +198,7 @@ def closurePart {E : Type} [Field E] [NumberField E] [IsCMField E] (S : Set (Fin
     G E s →* G E s :=
   MonoidHom.prodMap 1 (componentOn n S)
 
+/-- Membership in `closureIntegers S` is integrality of `(idemAdele S.conjClosure * x).2`. -/
 lemma mem_closureIntegers_iff {x : 𝔸 E} :
     x ∈ closureIntegers S ↔ (idemAdele S.conjClosure * x).2 ∈ Ô E :=
   Iff.rfl
