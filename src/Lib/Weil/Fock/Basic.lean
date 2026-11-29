@@ -123,6 +123,8 @@ def holomorphicCoord : (ι → ℂ) →L[ℝ] ι → ℂ :=
   (1 +
     mulVecBilin ℝ ℝ (posProj ε) * ((starL' ℝ).toLinearEquiv.toLinearMap - 1)).toContinuousLinearMap
 
+/-- `holomorphicCoord ε x` conjugates entry `i` when `ε i = 1` and keeps
+`x i` otherwise. -/
 lemma holomorphicCoord_eq : holomorphicCoord ε x = fun i : ι ↦
   if ε i = 1 then star x i else x i := by
   aesop (add simp [holomorphicCoord, posProj]) (add simp mulVec_diagonal)
@@ -179,10 +181,12 @@ namespace New.Fock
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ} (u : USign ε)
 
+/-- The positive projection `posProj ε` is idempotent. -/
 lemma posProj_mul_posProj : posProj ε * posProj ε = posProj ε := by
   simp [posProj]
 
 omit [Fintype ι] in
+/-- The positive projection `posProj ε` is Hermitian. -/
 lemma conjTranspose_posProj : (posProj ε)ᴴ = posProj ε := by
   simp [posProj]
 
@@ -196,6 +200,7 @@ lemma posProj_mul_self :
   ⟨posProj_mul_posProj, conjTranspose_posProj, conjTranspose_signMatrix⟩
 
 omit [Fintype ι] in
+/-- `signMatrix ε` equals `posProj ε - (1 - posProj ε)`. -/
 theorem signMatrix_eq_posProj_sub : signMatrix ε = posProj ε - (1 - posProj ε) := by
   -- Both sides are diagonal; compare the entries where εᵢ = 1 and where εᵢ = -1.
   rw [signMatrix, posProj, ← diagonal_one, diagonal_sub, diagonal_sub]
@@ -355,6 +360,7 @@ instance isVacuum_realVac : (realHeisenberg ε).IsVacuum (normalizedVolume ι) r
   simp_rw [h_integrand, integral_const_mul, integral_exp_holomorphicCoord, mul_assoc, ← exp_add,
     neg_dotProduct, add_neg_cancel, exp_zero, mul_one]
 
+/-- `holomorphicCoord ε y` preserves the norm and each entry norm of `y`. -/
 @[simp]
 lemma norm_holomorphicCoord (y : ι → ℂ) : ‖holomorphicCoord ε y‖ = ‖y‖ ∧ ∀ i : ι,
   ‖holomorphicCoord ε y i‖ = ‖y i‖ := by
@@ -422,6 +428,8 @@ def realCoordSum {ι₁ ι₂ : Type*} [Fintype ι₁] [DecidableEq ι₁] [Fint
     simp [← exp_add, ← e.sum_comp, dotProduct, realVac]
     grind
 
+/-- Action of `g : USign ε` on `x` equals matrix-vector multiplication by
+`g.val.val`. -/
 @[simp]
 lemma unitary_smul_eq_mulVec {ε : ι → ℤˣ} (g : USign ε) (x : ι → ℂ) : g • x = g.val.val *ᵥ x := rfl
 
@@ -774,6 +782,7 @@ lemma polyVector_apply (P : MvPolynomial ι ℂ) (x : ι → ℂ) :
     polyVector ε P x = eval (holomorphicCoord ε x) P * realVac x :=
   rfl
 
+/-- The vector of the constant polynomial `1` is the vacuum `vacVector`. -/
 @[simp]
 lemma polyVector_one : polyVector ε 1 = vacVector := by
   ext x
@@ -867,6 +876,8 @@ def piTensor :
         MeasurableEquiv.curry_apply_eq]
       rfl
 
+/-- Evaluating `piTensor v` at `x` gives the product over `τ` of `v τ`
+applied to `x ⟨τ, ·⟩`. -/
 @[simp]
 lemma piTensor_apply (x : T × ι → ℂ) : piTensor v x = ∏ τ : T, v τ (x ⟨τ, ·⟩) := rfl
 
