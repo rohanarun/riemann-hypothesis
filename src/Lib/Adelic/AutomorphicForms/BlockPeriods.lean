@@ -196,10 +196,10 @@ lemma integral_algFormCoeff_blockEmb {s : ι → ℤˣ}
   -- At each finite point `g`, the archimedean integral is `hB_int` for the linear form
   -- `N ↦ L g (N *ᵥ v)`, with `v` the value of `ψ` at `diag(g, u)`.
   let v : WeylIndex X κ → ℂ := ψ.val (j ((1, g), 1, u)).2
+  -- Factor the integrand at `x` into `Φ (x, g)` times the block-embedded form coefficient.
   have h_integrand (x : GInf E (1 : ι → ℤˣ)) :
       L g ((conjWeylMatrix κ₀ e₀ x * M * R x⁻¹) *ᵥ v) =
         Φ (x, g) * algFormCoeff 1 t ψ (j ((x, g), 1, u)) := by
-    -- The archimedean part of `diag((x, g), u)` is `diag(x, 1)`; its finite part is `diag(g, u)`.
     have h_rank_one : M *ᵥ R x⁻¹ *ᵥ v = t (R x⁻¹ *ᵥ v) • c := LinearMap.toMatrix'_mulVec _ _
     rw [← mulVec_mulVec, ← mulVec_mulVec, h_rank_one, mulVec_smul, map_smul, smul_eq_mul,
       hΦ_eq, mul_comm]
