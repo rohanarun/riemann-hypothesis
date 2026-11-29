@@ -144,8 +144,11 @@ lemma LatticeSplitsAt.conj_scalarFin_mem {Y : Grading V N X s} {w : FinPlace E} 
       sub_one_eq_mul_idem_add_star_idem hw hz_off
     rw [inclXFin_scalarFin_mulVec, h_supp, mul_smul, add_smul]
     -- The two components of the part of `y` in `X`, at `w` and at `w̄`, lie in the lattice.
-    exact add_mem hy ((V.lattice x).smul_mem ⟨_, sub_mem hz_int (one_mem _)⟩ (add_mem
-      (h_split.idem_smul_sub_stringProj_mem hy) (h_split.conj.idem_smul_sub_stringProj_mem hy)))
+    have h_both : (idem {w} : 𝔸f E) • (y - Y.stringProj y) +
+        (idem {star w} : 𝔸f E) • (y - Y.stringProj y) ∈ V.lattice x :=
+      add_mem (h_split.idem_smul_sub_stringProj_mem hy)
+        (h_split.conj.idem_smul_sub_stringProj_mem hy)
+    exact add_mem hy ((V.lattice x).smul_mem ⟨_, sub_mem hz_int (one_mem _)⟩ h_both)
   · -- The conjugate is trivial at a place other than `w` and `w̄`, where `z` is `1`.
     have h_scaling : atPlace u (Y.inclXFin (scalarFin X z)) = 1 := by
       simpa [atPlace] using inclXFin_scalarFin_map_evalAt (hz_off u hu hu')
