@@ -30,6 +30,8 @@ lemma New.prod_euler_factor_ne_zero {M : ℕ} {s : ℂ} (h_re : s.re ≠ 0) :
 mod M for some divisor M ≥ 1 of N. -/
 lemma New.exists_isPrimitive_changeLevel_eq :
     ∃ (M : ℕ) (hM : M ∣ N) (ψ : DirichletCharacter ℂ M),
-      NeZero M ∧ IsPrimitive ψ ∧ changeLevel hM ψ = χ :=
-  ⟨χ.conductor, χ.conductor_dvd_level, χ.primitiveCharacter, ⟨χ.conductor_ne_zero⟩,
-    χ.primitiveCharacter_isPrimitive, χ.changeLevel_primitiveCharacter⟩
+      NeZero M ∧ IsPrimitive ψ ∧ changeLevel hM ψ = χ := by
+  -- Witness conductor `M` with primitive character `ψ` and discharge `changeLevel hM ψ = χ`.
+  refine ⟨χ.conductor, χ.conductor_dvd_level, χ.primitiveCharacter, ⟨χ.conductor_ne_zero⟩,
+    χ.primitiveCharacter_isPrimitive, ?_⟩
+  exact χ.changeLevel_primitiveCharacter
