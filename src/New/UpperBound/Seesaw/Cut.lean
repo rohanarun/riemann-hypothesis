@@ -213,7 +213,6 @@ lemma cutMultiplicity_smul {j : ℕ} {hj : j ≤ 2 * D.ϱ + 1} (b : Gf D.E (D.X 
   | zero => rfl
   | succ k => exact coverMultiplicity_smul _ ⟨_, inclXFin_gradingY_mem_besselFin hj b⟩ c
 
-variable {ϑ} in
 /-- Conclude `t = t'` in `T` when `t.val.out⁻¹ * t'.val.out` lies in
 `principalLevel (D.Y k) D.piM` and `principalLevel (D.Y k) D.piM ≤ levelY ϑ k`. -/
 private lemma eq_of_inv_mul_mem_principalLevel {k : ℕ}
@@ -221,7 +220,7 @@ private lemma eq_of_inv_mul_mem_principalLevel {k : ℕ}
     {T : Finset (Gf D.E (D.Y k) ⧸ levelY ϑ k)} (t t' : T)
     (h_quot : t.val.out⁻¹ * t'.val.out ∈ principalLevel (D.Y k) D.piM) :
     t = t' := by
-  simpa using QuotientGroup.eq.2 (h_level h_quot)
+  exact Subtype.ext (QuotientGroup.eq.2 (h_level h_quot))
 
 /-- Suppose that the modulus `ϑ.Q` of `ϑ` is empty (`hQ`) and that `k < D.m`. Let `T` be a finite
 set of classes of `Gf D.E (D.Y k)` modulo `levelY ϑ k`, and suppose (`hT`) that every point over `T`
@@ -241,7 +240,7 @@ lemma card_le_residueMatrixCount (hQ : ϑ.Q = ∅) {k : ℕ} (hk : k < D.m)
     D.chosenLevel_inf_trivialOn_le ϑ ⟨D.principalLevel_le_chosenLevel dvd_rfl hg, by simp [hQ]⟩
   have h_inj (t t' : T) (h_quot : t.val.out⁻¹ * t'.val.out ∈ principalLevel (D.Y k) D.piM) :
       t = t' :=
-    eq_of_inv_mul_mem_principalLevel (ϑ := ϑ) h_level t t' h_quot
+    eq_of_inv_mul_mem_principalLevel ϑ h_level t t' h_quot
   have : Fact (D.piM ≠ 0) := ⟨D.piM_ne_zero⟩
   calc T.card = Nat.card T := by simp
     _ ≤ (principalLevel (D.Y k) D.piM).relIndex (stdLevel D.E (D.Y k)) :=
