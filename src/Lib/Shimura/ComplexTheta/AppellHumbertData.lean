@@ -173,18 +173,18 @@ lemma differentiable_of_symm (h_symm : ∀ u v : V, B u v = B v u) : Differentia
     rw [h_symm (c • u) v, map_smul, h_symm v u, _root_.smul_apply]
   ({ B with map_smul' := h_smul } : V →L[ℂ] V →L[ℂ] ℂ).differentiable
 
-@[fun_prop, local simp]
 /-- If `f : V → ℂ` is complex differentiable, then `B.thetaShift u f` is
 complex differentiable. -/
+@[fun_prop, local simp]
 lemma differentiable_thetaShift {f : V → ℂ} (hf : Differentiable ℂ f) :
     Differentiable ℂ (B.thetaShift u f) :=
   .mul (by fun_prop) (hf.comp (differentiable_id.add_const u))
 
+/-- The Riemann form of `B.pullForm φ` on `(u, v)` equals `B.riemannForm`
+on `(φ u, φ v)`. -/
 lemma riemannForm_pullForm (u v : V') :
     riemannForm (B.pullForm φ) u v = B.riemannForm (φ u) (φ v) :=
   rfl
-/-- The Riemann form of `B.pullForm φ` on `(u, v)` equals `B.riemannForm`
-on `(φ u, φ v)`. -/
 
 variable {B} {B' : RealComplexForm V} {f g : V → ℂ} (n : ℕ)
 
@@ -207,26 +207,26 @@ lemma eq_zero_of_forall_fourierChar_eq_one {W : Type*} [AddCommGroup W] [Module 
   have h : (-1 : ℂ) = 1 := by simpa [hx, mul_right_comm _ _ (2⁻¹ : ℂ)] using h_exp x
   norm_num at h
 
+/-- Shifting by `0` in `B.thetaShift` leaves `f` unchanged. -/
 @[simp]
 lemma thetaShift_zero : B.thetaShift 0 f = f := by
   simp [funext_iff, thetaShift_apply]
-/-- Shifting by `0` in `B.thetaShift` leaves `f` unchanged. -/
 
+/-- The theta shift of a product `f * g` along `B + B'` equals the product
+of the individual theta shifts. -/
 @[simp]
 lemma thetaShift_mul : (B + B').thetaShift u (f * g) = B.thetaShift u f * B'.thetaShift u g := by
   simp [funext_iff, thetaShift_apply, add_div, exp_add, exp_neg, fieldEq]
 
+/-- The theta shift of a power `f ^ n` along `n • B` equals the `n`-th
+power of the theta shift. -/
 @[simp]
-/-- The theta shift of a product `f * g` along `B + B'` equals the product
-of the individual theta shifts. -/
 lemma thetaShift_pow : (n • B).thetaShift u (f ^ n) = B.thetaShift u f ^ n := by
   simp [funext_iff, thetaShift_apply, exp_add, exp_neg, mul_pow, ← exp_nsmul, mul_div]
 
 /-- If Re B(u, u) > 0 for every u ≠ 0, the Riemann form of B is positive. -/
 lemma isPosRiemann_of_re_pos (h_re_pos : ∀ u ≠ (0 : V), 0 < (B u u).re) : IsPosRiemann B :=
   ⟨fun u hu ↦ pos_of_mul_pos_right (a := 2 * π) (by
-/-- The theta shift of a power `f ^ n` along `n • B` equals the `n`-th
-power of the theta shift. -/
     simpa [riemannForm_def, field, sub_eq_add_neg] using
       add_pos (h_re_pos u hu) (h_re_pos (I • u) (smul_ne_zero I_ne_zero hu))) (by positivity)⟩
 
@@ -238,8 +238,6 @@ instance [h : IsPosRiemann B] [NeZero n] : IsPosRiemann (n • B) := h.nsmul NeZ
 variable {B B' : ThetaTori.LatticeForm L} {χ} {χ' : V → ℂ} {l : V} {m : ℕ}
   {a : V} [hB : IsAppellHumbert B χ]
 
-/-- A nonzero natural-number multiple `n • B` of a positive Riemann form
-`B` is again positive (`IsPosRiemann`). -/
 omit hB in
 variable (B χ) in
 /-- The term exp(B(x, y − x + l) − B(l,y) − B(l,l)/2)/χ(l) of the Poincaré series at (x, y), for
