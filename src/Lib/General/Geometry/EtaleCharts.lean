@@ -534,10 +534,10 @@ lemma map_aeval_of_forall_eq {x : Fin d → R} {b : Fin d → A} (φ : R ⟶ A)
 
 variable {x} [IsNoetherianRing k]
 
-omit [IsNoetherianRing k] in
 /-- Let x₁, …, x_d be elements of a k-algebra R for which k[X_i] → R, X_i ↦ x_i, is étale.
 Along a square-zero extension π: B → A of k-algebras each ζ: R → A lifts uniquely once lifts
 b_i of the ζ(x_i) are prescribed. -/
+omit [IsNoetherianRing k] in
 lemma existsUnique_lift_of_etale_polyEval (h_et : (polyEval x).Etale) {π : B ⟶ A}
     (hπ : IsSquareZero π) (ζ : R ⟶ A) (b : Fin d → B) (hb : ∀ i : Fin d, π (b i) = ζ (x i)) :
     ∃! s : R ⟶ B, s ≫ π = ζ ∧ ∀ i : Fin d, s (x i) = b i := by
@@ -709,17 +709,17 @@ abbrev tensorInl : A ⟶ CommAlgCat.of k (A ⊗[k] B) := ofHom includeLeft
 `New.Variety.CommAlg` k. -/
 abbrev tensorInr : B ⟶ CommAlgCat.of k (A ⊗[k] B) := ofHom includeRight
 
-omit [IsNoetherianRing k] in
 /-- Two maps φ: A → R and ψ: B → R of k-algebras come from a unique map
 A ⊗_k B → R. -/
+omit [IsNoetherianRing k] in
 lemma existsUnique_tensor_desc (φ : A ⟶ R) (ψ : B ⟶ R) :
     ∃! χ : CommAlgCat.of k (A ⊗[k] B) ⟶ R, tensorInl ≫ χ = φ ∧ tensorInr ≫ χ = ψ :=
   ⟨ofHom (productMap φ.hom' ψ.hom'), by aesop⟩
 
-omit [IsNoetherianRing k] in
 /-- Let `a` be a chart of `X` and `b` a chart of `Y`. Their points give a point of `X × Y` over
 `a.coordRing ⊗ b.coordRing`. Its image in `X × Y` is the intersection of the preimages of `a.locus`
 and `b.locus` under the two projections. -/
+omit [IsNoetherianRing k] in
 lemma range_pointMap_prod (a : EtaleChart d X) (b : EtaleChart n Y) :
     Subfunctor.range (pointMap (X.map tensorInl a.point, Y.map tensorInr b.point)) =
       a.locus.preimage (SemiCartesianMonoidalCategory.fst X Y) ⊓
