@@ -268,6 +268,7 @@ lemma hasSum_gammaPrime (d p : ℕ) [Fact d.Prime] [Fact p.Prime] :
   have h_quot : |(chiK d p / p : ℝ)| < 1 := by
     obtain ⟨-, hχ⟩ | ⟨-, hχ | hχ⟩ := chiK_cases d p <;>
       simp [hχ, neg_div, inv_lt_one_of_one_lt₀ hp]
+  -- Express each summand as half the difference of two geometric terms.
   have h_term (e : ℕ) :
       (if e ∈ positivePartnerExponents d p then piPrimeValuation d p / p ^ e else 0) =
         ((p : ℝ)⁻¹ ^ e - (chiK d p / p) ^ e) / 2 := by
