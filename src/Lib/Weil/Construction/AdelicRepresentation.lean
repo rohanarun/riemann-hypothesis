@@ -17,7 +17,8 @@ import Lib.Adelic.Adeles.StrongApproximation
 import Lib.Adelic.Unitary.GramMatrix
 import Lib.Adelic.Unitary.RationalPoints
 import Lib.Base
-public import Lib.Weil.Construction.FiniteCocycle -- shake: keep (needed public by an exposed definition)
+public import Lib.Weil.Construction.FiniteCocycle -- shake: keep (needed public by an exposed
+definition)
 
 /-!
 # The adelic Weil representation on 𝒮(V) and its theta functional
@@ -341,8 +342,8 @@ omit [Fintype n] [DecidableEq n] in
 /-- Applying `finVec` to the zero vector gives `0`. -/
 lemma finVec_zero : finVec (0 : n → 𝔸f E) = 0 := by simp [funext_iff, finVec]
 
-omit [Fintype n] [DecidableEq n] in
 /-- An adelic vector `y` is the real vector of its archimedean coordinates plus its finite part. -/
+omit [Fintype n] [DecidableEq n] in
 lemma realVec_realCoord_add : realVec (realCoord y) + (fun i : n ↦ (0, (y i).2)) = y := by
   -- The real part is `κ * (y / κ)` with `κ = scaleIdele E`, and `κ ≠ 0` at every infinite place.
   have h_ne (w : InfinitePlace E) : (scaleIdele E).val.1 w ≠ 0 := Units.ne_zero _
@@ -371,9 +372,9 @@ lemma adelicHeisenberg_beta_eq_prod :
   simp [adelicHeisenberg, stdForm, dotProduct, mulVec_diagonal, mul_sum, AddChar.map_sum_eq_prod,
     Circle.coe_prod]
 
-omit [DecidableEq n] in
 /-- The vacuum function of `𝔸^n` is the product, over the coordinates, of the vacuum functions of
 the lines. -/
+omit [DecidableEq n] in
 lemma vacuumFn_eq_prod : vacuumFn x = ∏ i : n, vacuumFn fun _ : Unit ↦ x i := by
   classical
   -- The indicator, the Gaussian and the character `ψf E` each factor over the coordinates.
@@ -515,9 +516,9 @@ variable {E : Type*} [Field E] [CMType E] [WeilData E]
 the point `V.x` of V. -/
 noncomputable def ratVectors : AddSubgroup (n → 𝔸 E) := V.vecAtPoint.toAddMonoidHom.range
 
-omit [WeilData E] in
 /-- An adelic vector `y` is a rational vector of `V` exactly when `V.x *ᵥ y` has rational
 coordinates. -/
+omit [WeilData E] in
 lemma mem_ratVectors_iff {y : n → 𝔸 E} : y ∈ V.ratVectors ↔ V.x *ᵥ y ∈ New.ratVectors E n :=
   exists_congr fun _ ↦ inv_smul_eq_iff (g := V.x)
 
