@@ -56,9 +56,9 @@ variable {n : Type} [Fintype n] [DecidableEq n]
 
 /-! ### The functions `New.weightMinors w` -/
 
+omit [DecidableEq n] in
 /-- Every entry `w i` of an integer vector lies between `-∑ j, |w j|` and `∑ j, |w j|`, so these
 two sums can serve as the bounds `a`, `b` in `New.weightMinors_eq_det_zpow_mul_prod`. -/
-omit [DecidableEq n] in
 theorem DiscreteSeries.neg_sum_abs_le_and_le_sum_abs (w : n → ℤ) (i : n) :
     -∑ j : n, |w j| ≤ w i ∧ w i ≤ ∑ j : n, |w j| :=
   abs_le.1 (single_le_sum (fun j _ ↦ abs_nonneg (w j)) (mem_univ i))
@@ -134,9 +134,9 @@ lemma analyticAt_weightMinors (hx : x.det ≠ 0) : AnalyticAt ℂ (weightMinors 
   simp_rw [← (Ioc (-S) S).prod_coe_sort, principalMinor_eq_det, det_apply'] at hy ⊢
   fun_prop (disch := tauto)
 
-@[simp]
 /-- For invertible `x`, `weightMinors` for a constant weight `c` equals
 `x.det ^ c`. -/
+@[simp]
 theorem weightMinors_const (hx : x.det ≠ 0) (c : ℤ) :
     weightMinors (fun _ : n ↦ c) x = x.det ^ c := by
   simp [Ioc_self, weightMinors_eq_det_zpow_mul_prod hx c c]
@@ -209,13 +209,13 @@ lemma weightMinors_diagonal_mul (hx : x.det ≠ 0) (hd : ∀ i : n, d i ≠ 0) :
     weightMinors_eq_det_zpow_mul_prod hx _ _ h_bound, h_single, prod_mul_distrib, prod_zpow,
     mul_zpow, prod_comm (s := Ioc (-S) S), mul_mul_mul_comm]
 
-@[simp]
 /-- Evaluating `weightMinors w` at the identity matrix gives `1`. -/
+@[simp]
 theorem weightMinors_one : weightMinors w 1 = 1 := by simp [weightMinors]
 
-@[simp]
 /-- For a diagonal matrix with nonzero entries `d`, `weightMinors w`
 equals the weighted product `∏ i : n, d i ^ w i`. -/
+@[simp]
 theorem weightMinors_diagonal (hd : ∀ i : n, d i ≠ 0) :
     weightMinors w (diagonal d) = ∏ i : n, d i ^ w i := by
   simpa using weightMinors_diagonal_mul (x := 1) (by simp) hd
