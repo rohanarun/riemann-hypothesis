@@ -206,8 +206,8 @@ lemma div_levelPrime_pow_mul_mainSecondMoment_le :
     _ ≤ _ := by grw [← div_eq_inv_mul, h_eight]
 
 /-- Bound `secondMoment` over a subset `Ω` of `S.ResidueGL` disjoint from scalar cosets
-and `reducedImage besselS` by twice `(b^(2f) / p₀^f)^k · 𝒟_main` plus `b^(-30)` times the
-identity contribution. -/
+and `reducedImage besselS` by twice the link bound `(b^(2f) / p₀^f)^k · 𝒟_main` plus
+`b^(-30)` times the identity contribution. -/
 private lemma secondMoment_non_coset_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
     {Ω : Set S.ResidueGL}
     (h_avoid : S.AvoidsScalarCosets Ω)
