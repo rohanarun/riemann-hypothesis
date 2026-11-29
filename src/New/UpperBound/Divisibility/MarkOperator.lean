@@ -168,7 +168,8 @@ private lemma mem_range_orbit_iff {P : Parameters} {p : ℕ} (D : Data P)
     {τ σ : D.Φ} :
     σ ∈ Set.range (fun i : ZMod (orderOf c) ↦ c ^ i.val * τ) ↔
       ∃ k : ℕ, D.placeOfInt (-p) ^ (D.o₀ p * k) * τ = σ := by
-  simp [natCast_zmod_surjective.exists, hc, pow_mul]
+  simp only [Set.mem_range, hc, pow_mul]
+  exact ⟨fun ⟨i, hi⟩ ↦ ⟨i.val, hi⟩, fun ⟨k, hk⟩ ↦ ⟨(k : ZMod _), by simp [hk]⟩⟩
 
 /-- For an inert prime `p` and an a-place `τ`, the a-places inducing the same prime as `τ`
 or its conjugate form one orbit. Its step is the `o₀`-th power of the place named by `-p`,
