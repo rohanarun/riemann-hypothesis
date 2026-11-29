@@ -63,6 +63,7 @@ def vectorKernel (g : G E O.signs) (h : Gf E n) : WeylIndex n O.columnCount → 
 /-- For every coordinate vector `ζ` of the representation of weight `(O.columnCount, O.detExp)`, the
 Gram pairing `⟨ζ, θ_W(g, h)⟩` is the theta kernel `New.pairTheta` of `O.fockDatum (star ζ)` at
 `(g, 1, h)`. -/
+/-- Gram form on `vectorKernel` in terms of `pairTheta`. -/
 lemma gramForm_vectorKernel (g : G E O.signs) (h : Gf E n) (ζ : WeylIndex n O.columnCount → ℂ) :
     gramForm ζ (O.vectorKernel g h) =
       pairTheta O.W (stdSpace E n) O.charW O.charV (O.fockDatum (star ζ)) (g, 1, h) := by
