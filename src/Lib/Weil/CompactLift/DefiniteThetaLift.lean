@@ -53,6 +53,8 @@ unspecified. Source: B. Gross, Algebraic modular forms, Israel J. Math. 113 (199
 
 /-! ## The harmonic theta lift of definite spaces as a multiple of the algebraic lift -/
 
+namespace New
+
 section DefiniteLift
 
 open NumberField Matrix Finset MvPolynomial Fintype New.Space
@@ -63,7 +65,7 @@ variable {E n n' : Type} [Field E] [NumberField E] [Fintype n] [Fintype n']
 
 /-- The image of `l w` under a map `f`, for `l` twice the Harish-Chandra parameter of `(κ, ec)`
 (`New.IsHCParam`), is the image of the first `card n` values of `hcParameter`. -/
-lemma New.IsHCParam.image_comp_eq (h : IsHCParam κ ec l) (w : InfinitePlace E) (f : ℤ → ℤ) :
+lemma IsHCParam.image_comp_eq (h : IsHCParam κ ec l) (w : InfinitePlace E) (f : ℤ → ℤ) :
     univ.image (fun i : n ↦ f (l w i)) =
       (range (card n)).image (fun p : ℕ ↦ f (hcParameter κ ec (card n) w p)) := by
   classical
@@ -113,7 +115,7 @@ and `l'` correspond (`New.ParamsCorrespond`: the block rule `New.IsBlockRule` (f
 its conditions: the entries `l' w - 2 ea w + card n` are those of `l w - 2 eb w + card n'` plus
 `doubledBlock (card n' - card n)`) holds at every infinite place, for the signs `1` and characters
 of U(1) of weights `ea`, `eb`) exactly when `l'` is the parameter of `(κ, ea)`. -/
-lemma New.IsHCParam.paramsCorrespond_iff (hl : IsHCParam κ ec l) (hκ : IsLiftWeight n n' κ eb ec) :
+lemma IsHCParam.paramsCorrespond_iff (hl : IsHCParam κ ec l) (hκ : IsLiftWeight n n' κ eb ec) :
     ParamsCorrespond (n := n) (n' := n') ea eb l l' 1 1 ↔ IsHCParam κ ea l' := by
   classical
   obtain ⟨fits, h_lt, rfl⟩ := hκ
