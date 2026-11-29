@@ -52,6 +52,7 @@ class and a basis vector of the values of source forms, is the same for all vari
 lemma sumDegreeOf_eq (a b : D.X 0) : D.sumDegreeOf a = D.sumDegreeOf b := by
   -- Up to the class number this is the exponent of `2` in the determinant of the action of
   -- `diag (1, …, 2, …, 1)`, and a transposition moves the entry `2` from `a` to `b`.
+  -- Transpose column indices via `swap a b` to shift the `2` entry from `a` to `b`.
   let A : Matrix (D.X 0) (D.X 0) ℤ :=
     (diagonal fun c : D.X 0 ↦ if c = a then 2 else 1).submatrix id (swap a b)
   let B : Matrix (D.X 0) (D.X 0) ℤ := submatrix 1 (swap a b) id
