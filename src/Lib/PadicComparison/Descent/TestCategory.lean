@@ -338,7 +338,7 @@ def algCompletion : CommAlg S ⥤ CommAlg S where
   map {A B} f :=
     CommAlgCat.ofHom ⟨adicMap (I := span {(p : A)}) (J := span {(p : B)}) f.hom.toRingHom
       (by simp), fun s ↦ ext_evalₐ (by simp [evalₐ_adicMap])⟩
-  -- The functor laws are checked in each quotient by a power of `p`.
+  -- Verify identity and composition functor laws via `ext_evalₐ` and `evalₐ_adicMap`.
   map_id _ := by
     ext x : 2
     cases x using induction_on
