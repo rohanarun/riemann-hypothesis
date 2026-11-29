@@ -245,6 +245,7 @@ for `ϑ = 1`. Here `Υ_{ϑ,i}` is `leftSideSeries`, a theta kernel times a class
 formed from the choice `i`. The constant depends neither on the twist nor on the choice. -/
 def firstFactorScale : ℂ := (exists_isIntegralAndSmall_leftSideSeries j).choose
 
+/-- The scale factor `firstFactorScale j` is nonzero. -/
 lemma firstFactorScale_ne_zero : firstFactorScale j ≠ 0 :=
   (exists_isIntegralAndSmall_leftSideSeries j).choose_spec.1
 
@@ -974,6 +975,8 @@ def glueFactor (i : ChoiceIndex j) : ℂ :=
   D.M ^ (splittingV j 1).denominatorExponent * (glueLattice j 1 i).weilScalar *
     Nat.card (splittingV j 1).congruenceGroup * firstFactorScale j
 
+/-- For any choice `i : ChoiceIndex j`, the gluing factor `glueFactor j i` is
+nonzero. -/
 lemma glueFactor_ne_zero (i : ChoiceIndex j) : glueFactor j i ≠ 0 := by
   simp [glueFactor, DividedLattice.weilScalar, NeZero.ne, firstFactorScale_ne_zero]
 
