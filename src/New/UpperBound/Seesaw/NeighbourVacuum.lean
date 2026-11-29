@@ -116,12 +116,12 @@ section Commute
 variable [Fact N.Prime] {s : PairIndex X X'' × X' → ℤˣ} (Z : Space E (PairIndex X X'' × X') s)
   {x : PairIndex X X'' × X' → 𝔸f E}
 
-omit [DecidableEq X] [DecidableEq X'] [DecidableEq X''] in
 /-- Let `N = π π̄` with `π` a uniformiser at the places of `P`, none conjugate to another, and a
 unit elsewhere (`hπ`). The matrix `neighbourTranslation X X'' y`, whose only nonzero rows are
 multiples of `ȳ / N` at the two last basis vectors and which is supported at the places conjugate
 to `P`, is orthogonal to every matrix `x` that vanishes at the places of `P` and their
 conjugates. -/
+omit [DecidableEq X] [DecidableEq X'] [DecidableEq X''] in
 lemma star_neighbourTranslation_dotProduct_eq_zero (hπ : IsSplitSquarefree P (N : E) π)
     (y : X' → P → ZMod N) (hx : x ∈ vanishingAbove (PairIndex X X'' × X') P) :
     star (neighbourTranslation X X'' y) ⬝ᵥ x = 0 := by
@@ -161,21 +161,21 @@ private def splitBlockDenom {E : Type} [Field E] [CMType E] {ι ι'' : Type}
     (β : Ô E) (i : ι ⊕ ι'') : 𝔸f E :=
   selfOrConj (E := E) β i
 
-omit [WeilData E] [Fintype X] [DecidableEq X] [Fintype X''] [DecidableEq X''] in
 /-- If the scaling data `β`, `δ`, `κ` are away from `N` (`hκ`), then `β` is a unit above `N`, hence
 so are `β̄` and every denominator `selfOrConj β b` (`β` on the first block, `β̄` on the second). -/
+omit [WeilData E] [Fintype X] [DecidableEq X] [Fintype X''] [DecidableEq X''] in
 lemma v_selfOrConj_eq_one (hκ : IsScalingAtM N β δ κ) {ι ι' : Type} (b : ι ⊕ ι') {w : FinPlace E}
     (hw : ↑N ∈ w.asIdeal) : v (selfOrConj β b w) = 1 := by
   rw [selfOrConj]
   split_ifs
   exacts [hκ.v_eq_one w hw, (v_star_apply ..).trans (hκ.v_eq_one (star w) (by simpa using hw))]
 
-omit [Fintype X] [DecidableEq X] [Fintype X''] [DecidableEq X''] in
 /-- Let `P` contain one place of each conjugate pair above the prime `N`, let `β` be a unit above
 `N` and `n` prime to `N`. Let `W` be a hermitian space on the entries of a matrix with two blocks of
 rows. If the rows of `y` have denominator at most `β` in the first block and `β̄` in the second
 (`selfOrConj β`) away from `n`, the translate of the vacuum of `W` by `y` is a root of unity times
 the translate by a matrix `y'` that has the same denominators and vanishes above `N`. -/
+omit [Fintype X] [DecidableEq X] [Fintype X''] [DecidableEq X''] in
 lemma exists_finHeisenbergOp_vacElem_eq_of_coprime (hP : IsSplitLevel P N)
     (hκ : IsScalingAtM N β δ κ)
     {ι ι' ι'' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι'] [Fintype ι'']
