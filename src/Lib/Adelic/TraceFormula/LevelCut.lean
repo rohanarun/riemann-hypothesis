@@ -167,6 +167,7 @@ def localAction (hK : maxCompactAt n w ≤ K) (hJ : J ≤ localIntGL n w) :
 
 /-- On the vectors of the cut level, `offAction` of `a` is the action of `a` through the parts off
 `w`. -/
+/-- Evaluation of `offAction` on vectors of the cut level. -/
 lemma coe_offAction_apply (hK : maxCompactAt n w ≤ K) (hJ : J ≤ localIntGL n w)
     (a : levelAlgebra (offRep hw ρ) K) (y : levelSpace ρ (cutLevel K w J)) :
     (offAction hw ρ hK hJ a y : M) = (offRep hw ρ).asAlgebraHom a y := by
