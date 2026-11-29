@@ -138,6 +138,7 @@ omit [CMType E] in
 /-- If `σ` pulls the place `u` back to `v`, the component of `σ g` at `u` is the image of the
 component of `g` at `v` under `locMap σ h`, the map of completions given by `σ`, where
 `h : u.comap σ = v`. -/
+/-- Product formula for `asAlgebraHom` on coset sums. -/
 lemma atPlace_galoisGf (g : Gf E' n) {v : FinPlace E'} h :
     (galoisGf σ g).atPlace u = .map (locMap σ h) (g.atPlace v) := by
   subst h
