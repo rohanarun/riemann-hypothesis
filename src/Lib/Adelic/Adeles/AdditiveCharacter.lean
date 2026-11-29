@@ -77,6 +77,7 @@ second components and `O`. Assume also that the first component is the Minkowski
 by a measure-preserving linear isomorphism `e`. Then there is a bounded measurable set `F` in `V`
 such that (a) `F` has volume `N(J) 2^(-r₂) √|disc I|`, with `r₂` the number of complex places, and
 (b) for each `x` exactly one `a : I` has `j a + x ∈ F ×ˢ O`. -/
+/-- Fundamental domain helper in `AdditiveCharacter`. -/
 lemma New.exists_fundDomain_prod {I V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [MeasureSpace V] [BorelSpace V] [AddCommGroup W] [Field I] [NumberField I] (j : I →+ V × W)
     (O : AddSubgroup W) (J : (FractionalIdeal (𝓞 I)⁰ I)ˣ) (hO : ∀ a : I, (j a).2 ∈ O ↔ a ∈ J.val)
