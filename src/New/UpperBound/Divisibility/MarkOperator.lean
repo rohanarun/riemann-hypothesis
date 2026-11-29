@@ -133,9 +133,10 @@ private lemma div_sq_le_one_div_mul_of_hasLogBound {P : Parameters} (D : Data P)
   have hm_pos : (0 : ℝ) < D.m := HasLogBound.pos D
   have hk_pos : (0 : ℝ) < D.k := HasLogBound.pos D
   have hp_pos : (0 : ℝ) < T.p := mod_cast T.prime.pos
+  have h_num : ((D.ceilLogLifts T.p : ℝ) ^ 2 * D.m : ℝ) ≤ D.k := by
+    exact_mod_cast (D.le_of_hasLogBound : D.ceilLogLifts T.p ^ 2 * D.m ≤ D.k)
   rw [div_le_div_iff₀ (by positivity) (by positivity), one_mul, ← mul_assoc]
-  exact mul_le_mul (D.le_of_hasLogBound : ((D.ceilLogLifts T.p : ℝ) ^ 2 * D.m : ℝ) ≤ D.k)
-    (mod_cast hp_le) hp_pos.le hk_pos.le
+  exact mul_le_mul h_num (mod_cast hp_le) (by positivity) hk_pos.le
 
 /-- For a Frobenius cycle with `N = ℓ + ℓ` letters, prime `p = T.p` and `P = p ^ T.frobExp`, where
 `0 < T.frobExp ≤ r` and `r = D.ceilLogLifts p` is the least natural number with `D.m ≤ p ^ r`, the
