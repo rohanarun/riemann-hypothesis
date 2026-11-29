@@ -79,7 +79,7 @@ of `E` with `π π̄ = N` for the level `N = D.N`, and `z` a scaling at `w`. The
 lemma liftKernel_omega_scaling {z : unitary (𝔸f D.E)} (hz : D.IsScalingAt w z) :
     (D.liftKernel ϑ j).ω (scalarFin (D.X j) z, scalarFin (D.X (j + 1)) z) = 1 := by
   -- The pair fixes every linear map from `X_j` to `X_{j+1}`, and the characters of the lift are
-  -- unramified above `N`.
+  -- unramified above `N` at the split place `w.val`.
   have h_split : star w.val ≠ w.val :=
     (ne_of_mem_of_not_mem w.property (D.isSplitLevel_piNPlaces.star_notMem _ w.property)).symm
   have hN_mem : ↑D.N ∈ w.val.asIdeal := D.isSplitLevel_piNPlaces.natCast_level_mem _ w.property
