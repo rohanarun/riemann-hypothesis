@@ -269,9 +269,10 @@ lemma semichar_finiteImage {b : (InfinitePlace E × n → ℂ) →L[ℂ] Infinit
       mul_left_comm]
   have finite_part : semichar (finiteImage γ) = (stdLattice.finHeisenberg E n).β
       (finiteImage ((traceOne : E) • γ)) (finiteImage γ) := by
+    -- Lift the equality on `stdLattice.traceOneAdele` inner products through `selfDualAddChar E`.
     refine congrArg (selfDualAddChar E) ?_
-    simp [stdLattice.traceOneAdele, dotProduct, mul_sum, finiteImage_smul_apply, mul_assoc,
-      mul_comm]
+    simp only [stdLattice.traceOneAdele, dotProduct, Finset.mul_sum, finiteImage_smul_apply,
+      mul_assoc, mul_comm]
   have h_product : (realHeisenberg (realSigns E (1 : n → ℤˣ))).β (realImage ((traceOne : E) • γ))
       (realImage γ) * (stdLattice.finHeisenberg E n).β (finiteImage ((traceOne : E) • γ))
       (finiteImage γ) = 1 := by
