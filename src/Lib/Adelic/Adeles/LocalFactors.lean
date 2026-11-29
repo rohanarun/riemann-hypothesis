@@ -461,7 +461,7 @@ noncomputable instance : SemilocalField (LocProd P) where
   isTopologicallyNilpotent_ϖ :=
     tendsto_pi_nhds.mpr fun i ↦ tendsto_zero_pow_of_v_lt_one (by simp +decide)
   isValuationPair a b := by
-    -- the idempotent `e` and the two multipliers `y` and `z` are chosen componentwise
+    -- Choose the idempotent `e` and multipliers `y`, `z` componentwise on `P`.
     have h_local (i : P) : ∃ e ∈ LocInt i.val, ∃ y ∈ LocInt i.val, ∃ z ∈ LocInt i.val,
         e * e = e ∧ y * (a i - e * (a i - b i)) = a i ∧ z * (a i - e * (a i - b i)) = b i := by
       obtain ⟨e, he_idem, he_le⟩ := isValuationPair_valuationSubring (LocInt i.val) (a i) (b i)
