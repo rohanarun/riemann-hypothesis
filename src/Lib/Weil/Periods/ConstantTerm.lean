@@ -127,17 +127,27 @@ lemma det_ratCoordMatrix (g : G E t) : (U.ratCoordMatrix g).det = g.det := by
 
 /-- If, in rational coordinates, `g - 1` raises the weights `wt` by at least one, then `g` has
 determinant one. -/
+/-- Reduce `x.det = y.det` to equality of their rational coordinate matrices via
+`det_ratCoordMatrix`. -/
+private lemma det_eq_of_ratCoordMatrix_eq {t' : ι → ℤˣ} (U' : Space E ι t')
+    {x : G E t} {y : G E t'} (h_mat : (U.ratCoordMatrix x).det = (U'.ratCoordMatrix y).det) :
+    x.det = y.det := by
+  rw [Subtype.ext_iff, ← det_ratCoordMatrix (U := U) x, ← det_ratCoordMatrix (U := U') y]
+  exact h_mat
+
 lemma det_eq_one_of_hasDegreeGe_one (h_deg : HasDegreeGe wt wt 1 (U.ratCoordMatrix g - 1)) :
     g.det = 1 := by
   -- The matrix of `g` is unitriangular for the order of the weights.
-  rw [Subtype.ext_iff, ← det_ratCoordMatrix (U := U) g]
-  exact det_eq_one_of_unitriangular (lev := -wt) (by simpa [HasDegreeGe, sub_eq_zero] using h_deg)
+  refine det_eq_of_ratCoordMatrix_eq U ?_
+  simpa [HasDegreeGe, sub_eq_zero] using det_eq_one_of_unitriangular (lev := -wt)
+    (by simpa [HasDegreeGe, sub_eq_zero] using h_deg)
 
 /-- For a grading `Y` of `U`, the element `Y.inclX g` that is `g` on the summand indexed by `n₀`
 and the identity on the strings has the determinant of `g`. -/
 lemma det_inclX {g : G E (1 : n₀ → ℤˣ)} {N : E} {s : ℕ} {U : Space E n t}
     (Y : Grading U N n₀ s) : (Y.inclX g).det = g.det := by
-  rw [Subtype.ext_iff, ← det_ratCoordMatrix (U := U), Y.ratCoordMatrix_inclX]
+  refine det_eq_of_ratCoordMatrix_eq (U' := U) ?_
+  rw [Y.ratCoordMatrix_inclX]
   simp
 
 /-- Let the frame `k` of the splitting `D` be the basis vectors of positive weight. A matrix `B`
