@@ -564,6 +564,7 @@ lemma sphericalMean_apply [Fintype (GL n (ResField w))] (x : W) : sphericalMean 
 lemma sphericalMean_eq_self (hy_Kw : y ∈ levelSpace ρ (localIntGL n w)) :
     sphericalMean ρ y = y := by
   let : Fintype (GL n (ResField w)) := Fintype.ofFinite _
+  -- Each term in the spherical average equals `y` by invariance on `localIntGL n w`.
   simp [sphericalMean_apply, apply_of_mem_levelSpace hy_Kw, ← Nat.cast_smul_eq_nsmul ℂ]
 
 /-- The operator `e_sph = sphericalMean ρ` takes a vector fixed by `J_line` to one fixed by
