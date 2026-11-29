@@ -76,6 +76,7 @@ derivative `F 1 * (2 γ - log (A / (k π²)) - (log |Δ|) / 6)` at `1`, `γ` bei
 the term `l = 0` is `0`, since `0 ^ (-s) = 0` in Lean. For `k = 1` this is the expansion
 `∑ (|l|² / A)^(-s) = π / (s - 1) + π (2 γ - log (A |Δ|^(1/6) / π²)) + o(1)` as `s` decreases to
 `1`. -/
+/-- Discriminant log helper in `KroneckerLimit`. -/
 lemma New.kronecker_limit (L : PeriodPair) (k : ℝ) (hk : 0 < k) :
     ∃ F : ℝ → ℝ,
       -- (a) the value at 1
