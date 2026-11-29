@@ -96,7 +96,6 @@ lemma inclMatrix_transpose_mul (u : r ↪ n) :
   simp [inclMatrix, Matrix.mul_apply, Matrix.one_apply]
 
 /-- For an embedding `u : r ↪ n`, `(inclMatrix R u)ᵀ * inclMatrix R u = 1`. -/
-/-- For an embedding `u : r ↪ n`, `(inclMatrix R u)ᵀ * inclMatrix R u = 1`. -/
 @[simp]
 lemma inclMatrix_transpose_mul_self [DecidableEq r] (u : r ↪ n) :
     (inclMatrix R u)ᵀ * inclMatrix R u = 1 := by
@@ -150,9 +149,9 @@ lemma mem_stabilizer_col_iff {x : GL n R} :
   change (x.val * T)ᵀ = Tᵀ ↔ _
   exact transpose_inj
 
-omit [Fintype n] in
 /-- A matrix T is the extension by zero of its rows indexed by u exactly when its other rows
 vanish. -/
+omit [Fintype n] in
 lemma eq_inclMatrix_mul_iff [DecidableEq r] (u : r ↪ n) :
     T = inclMatrix R u * T.submatrix u id ↔ ∀ i ∉ range u, ∀ j : n', T i j = 0 := by
   -- row `i` of the product is row `i` of `T` if `i` is in the image of `u`, and zero otherwise
@@ -189,9 +188,9 @@ lemma mem_parabolic_iff_mul_inclMatrix [DecidableEq r] (u : r ↪ n) {x : GL n R
 def rangeParabolic (u : r ↪ n) : Subgroup (GL n R) :=
   (parabolic (· ∉ range u)).map invTransposeGL.toMonoidHom
 
-omit [Fintype r] in
 /-- The opposite parabolic `rangeParabolic u` consists of the invertible matrices x whose entries
 with row in the image of u and column outside it vanish. -/
+omit [Fintype r] in
 lemma mem_rangeParabolic_iff (u : r ↪ n) {x : GL n R} :
     x ∈ rangeParabolic u ↔ ∀ i : r, ∀ j ∉ range u, x (u i) j = 0 := by
   rw [rangeParabolic, Subgroup.mem_map_equiv, ← inv_mem_iff, ← map_inv]
@@ -213,9 +212,9 @@ lemma submatrix_mul_of_mem_rangeParabolic (u : r ↪ n) {x : GL n R} {f : ι →
   refine submatrix_mul_of_eq_zero_outside _ _ u u f u.injective fun i _ k hk ↦ ?_
   rw [(mem_rangeParabolic_iff u).1 hx i k hk, zero_mul]
 
-omit [Fintype r] in
 /-- The opposite parabolic `New.rangeParabolic u` has the same index in GL_n(R) as the block upper
 triangular group for the two blocks given by the image of u and its complement. -/
+omit [Fintype r] in
 lemma index_rangeParabolic (u : r ↪ n) :
     (rangeParabolic (R := R) u).index = (parabolic (R := R) (· ∉ range u)).index := by
   simp [rangeParabolic]
