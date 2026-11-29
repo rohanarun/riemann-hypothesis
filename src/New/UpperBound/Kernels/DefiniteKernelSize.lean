@@ -102,6 +102,7 @@ lemma modKernelStdSpace_embFin_mul {a b : AutChar E} {e e' : InfinitePlace E →
 omit [WeilData E]
 /-- If the finite adelic points `g`, `g'` have integral invertible components at all primes above
 `p`, so does their block sum `diag(g, g')`. -/
+/-- Block sum of elements in `integralAbove` stays in `integralAbove`. -/
 lemma blockSumOne_mem_integralAbove {p : ℕ} {g : Gf E L} {g' : Gf E N}
     (hg : g ∈ integralAbove L p) (hg' : g' ∈ integralAbove N p) :
     U.blockSumOne (g, g') ∈ integralAbove (L ⊕ N) p := by
