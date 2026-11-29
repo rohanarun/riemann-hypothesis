@@ -89,6 +89,7 @@ variable {R X X' ι ι' : Type*} {s s' : ℕ} [CommRing R]
 omit [CommRing R] in
 /-- The block diagonal matrix with block A from X to X' and block B from string to string,
 reindexed along e and e'. -/
+/-- Rational coordinate matrix helper in `Grading`. -/
 abbrev gradedBlocks [Zero R] (A : Matrix X' X R) (B : Matrix (Fin s') (Fin s) R) : Matrix ι' ι R :=
   (fromBlocks (α := R) A 0 0 B).submatrix e'.symm e.symm
 
