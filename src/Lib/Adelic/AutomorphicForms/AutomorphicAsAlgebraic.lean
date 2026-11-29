@@ -178,6 +178,7 @@ lemma toAlgFormFun_ofAlgForm (h : IsHCParam (n := n) κ e l) (ψ : AlgForm n κ 
   -- Schur orthogonality at the unit vector `v = highestVector κ l`, one coordinate at a time.
   funext g a
   let v : WeylIndex n κ → ℂ := highestVector κ l
+  -- Keep `h_cont` available so `fun_prop` discharges continuity of `ofAlgForm l 1 ψ`.
   have h_cont : Continuous (ofAlgForm l 1 ψ) :=
     ((stdSpace E n).isAutomorphic_algFormCoeff ψ).continuous
   have h_int (b : WeylIndex n κ) : Integrable fun x : GInf E (1 : n → ℤˣ) ↦
