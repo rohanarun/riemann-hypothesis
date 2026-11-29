@@ -171,6 +171,7 @@ lemma New.Space.card_stdClasses_le {E : Type} [Field E] [CMType E] {N : ℕ} [Ne
       norm_gram_apply_le_cube (hY_le g (Φ w)) (fun i j ↦ h_approx_le _ w) i j
     cases k
     exacts [hG_le, hGX_le]
+  -- Injectivity of `invariant` recovers `G` and `X` to apply `stdClasses_eq_of_gram_eq`.
   have h_invariant_inj : Function.Injective invariant := by
     intro g' g h_eq
     have hG : (G g').val = G g := Matrix.ext fun i j ↦ congrFun h_eq (false, i, j)
