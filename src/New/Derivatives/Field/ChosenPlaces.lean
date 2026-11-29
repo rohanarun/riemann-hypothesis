@@ -88,8 +88,8 @@ lemma piM_mul_star : D.piM * star D.piM = D.M := by
   rw [star_star, ← h_conj, ← map_mul, mul_comm, D.piMBar_mul_star]
   simp [M]
 
-@[simp]
 /-- The element `D.piMBar` is nonzero. -/
+@[simp]
 lemma piMBar_ne_zero : D.piMBar ≠ 0 := fun h_zero ↦ by
   simpa [h_zero, NeZero.ne] using D.piMBar_mul_star
 
@@ -173,8 +173,8 @@ lemma orderOf_chiMLocal (hw : D.IsChosen w) : orderOf (D.chiMLocal w) = P.q₂ D
   rw [D.chiMLocal_of_isChosen hw, orderOf_pow' _ (NeZero.ne _), D.orderOf_chiMLocalRoot hw, sq,
     Nat.gcd_mul_left_left, Nat.mul_div_cancel _ (NeZero.pos _)]
 
-@[simp]
 /-- When `¬D.IsChosen w`, the local character `D.chiMLocal w` equals `1`. -/
+@[simp]
 lemma chiMLocal_eq_one_of_not_isChosen (hw : ¬D.IsChosen w) : D.chiMLocal w = 1 := dite_eq_right hw
 
 /-- Let w be a finite place of E and ω_w = `D.chiMLocal w` the character of its residue field that
