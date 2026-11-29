@@ -165,21 +165,17 @@ lemma norm_LSeries_le_mul_norm_regularL (hs : 1 < s.re) (hl : 1 ≤ l)
     _ ≤ ‖LSeries (χ ·) s‖ / ‖s‖ * (2 * l * ‖s - if χ = 1 then 1 else 0‖) := by gcongr
     _ = 2 * l * ‖regularL χ s‖ := by simp [regularL_eq χ hs]; ring
 
-/-- Bound `‖regularL χ z / (z - (s - 2))‖` by `1 + l` on the right edge
-`z.re = s.re + 2 * (1 / l) - 1 / 3 + 1 / 3` when `10 ^ 10 ≤ l`, `N ≤ rexp l`,
-`1 - 1 / l ≤ s.re`, and `‖s‖ ≤ 3 * rexp l`. -/
-private lemma norm_regularL_div_sub_le_one_add_of_re_eq (hl : 10 ^ 10 ≤ l)
-    (hN : N ≤ rexp l) (h_re : 1 - 1 / l ≤ s.re) (h_norm : ‖s‖ ≤ 3 * rexp l)
-    {z : ℂ} (hz : z.re = s.re + 2 * (1 / l) - 1 / 3 + 1 / 3) :
+/-- Bound `‖regularL χ z / (z - (s - 2))‖` by `1 + l` when `10 ^ 10 ≤ l`,
+`1 - 1 / l ≤ s.re`, and `s.re + 2 * (1 / l) ≤ z.re`. -/
+private lemma norm_regularL_div_sub_le_one_add {l : ℝ} (hl : 10 ^ 10 ≤ l)
+    {s z : ℂ} (h_re : 1 - 1 / l ≤ s.re) (hz_re : s.re + 2 * (1 / l) ≤ z.re) :
     ‖regularL χ z / (z - (s - 2))‖ ≤ 1 + l := by
   have inv_pos : 0 < 1 / l := by positivity
-  have exp_ge : l + 1 ≤ rexp l := add_one_le_exp l
-  have denom_ge (w : ℂ) (hw : s.re + 2 * (1 / l) - 1 / 3 ≤ w.re) :
-      1 ≤ ‖w - (s - 2)‖ := le_trans (by simp; linarith) (re_le_norm _)
+  have denom_ge : 1 ≤ ‖z - (s - 2)‖ := le_trans (by simp; linarith) (re_le_norm _)
   have hz_norm : 0 < ‖z‖ := by linarith [re_le_norm z]
   calc
     ‖regularL χ z / (z - (s - 2))‖ ≤ ‖regularL χ z‖ :=
-      (norm_div _ _).trans_le (div_le_self (norm_nonneg _) (denom_ge z (by linarith)))
+      (norm_div _ _).trans_le (div_le_self (norm_nonneg _) denom_ge)
     _ ≤ ‖LSeries (χ ·) z‖ / ‖z‖ * ‖z‖ := by
       rw [regularL_eq χ (by linarith), norm_mul, norm_div]
       gcongr
@@ -231,9 +227,8 @@ lemma norm_regularL_le_sq (hl : 10 ^ 10 ≤ l) (hN : N ≤ rexp l) (h_re : 1 - 1
       _ ≤ rexp l ^ 3 * ‖z - (s - 2)‖ := by
         gcongr
         nlinarith [sq_nonneg (rexp l), mul_le_mul exp_ge exp_ge]
-  have right_edge (z : ℂ) (hz : z.re = a + 1 / 3) : ‖g z‖ ≤ 1 + l := by
-    apply norm_regularL_div_sub_le_one_add_of_re_eq hl hN h_re h_norm
-    linarith [ha, hz]
+  have right_edge (z : ℂ) (hz : z.re = a + 1 / 3) : ‖g z‖ ≤ 1 + l :=
+    norm_regularL_div_sub_le_one_add hl h_re (by rw [ha] at hz; linarith)
   have g_diff : DiffContOnCl ℂ g (verticalStrip a (a + 1 / 3)) := by
     refine DifferentiableOn.diffContOnCl fun z hz ↦ ?_
     rw [verticalStrip, closure_preimage_re, closure_Ioo (by linarith)] at hz
