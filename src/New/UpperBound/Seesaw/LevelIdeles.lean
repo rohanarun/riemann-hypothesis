@@ -68,6 +68,7 @@ lemma v_alpha_mul_star_eq_ideleA_norm_mul_M (w : FinPlace D.E) :
       v ((D.ideleA.val * star D.ideleA.val) w) * w.valuation D.E (D.M : D.E) := by
   have h_α : D.ideleA.val * (star D.chosenIdele).val = (WeilData.α (E := D.E)).val := by
     rw [← Units.val_mul, ideleA, div_mul_cancel]
+  -- Map `D.piM * star D.piM = D.M` from `𝓞 D.E` to `D.E` to normalize `D.chosenIdele`.
   have h_piM_mul_star : ((D.piM * star D.piM : 𝓞 D.E) : D.E) = D.M := by
     rw [D.piM_mul_star]
     rfl
