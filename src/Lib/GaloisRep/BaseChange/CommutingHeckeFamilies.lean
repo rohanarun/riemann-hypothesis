@@ -134,10 +134,10 @@ variable (E') in
 place of `S`. -/
 noncomputable def placesAbove : Set (FinPlace E') := FinPlace.below (L := E') E ⁻¹' S.conjClosure
 
-omit [CMType E] in
 /-- If `σ` pulls the place `u` back to `v`, the component of `σ g` at `u` is the image of the
 component of `g` at `v` under `locMap σ h`, the map of completions given by `σ`, where
 `h : u.comap σ = v`. -/
+omit [CMType E] in
 lemma atPlace_galoisGf (g : Gf E' n) {v : FinPlace E'} h :
     (galoisGf σ g).atPlace u = .map (locMap σ h) (g.atPlace v) := by
   subst h
@@ -176,10 +176,10 @@ lemma star_mem_placesAbove : star u ∈ placesAbove E' S ↔ u ∈ placesAbove E
   simp only [placesAbove, Set.mem_preimage, below_star, Set.conjClosure, Set.mem_union, star_star]
   exact or_comm
 
-omit [Algebra E E'] in
 /-- An invertible matrix over the completion at `w` is integral with integral inverse exactly when
 its image at a place `u` above `w` is, under `locMap f h` with `h : u.comap f = w` (`v.integer`: the
 valuation ring of `Valued.v`). -/
+omit [Algebra E E'] in
 lemma map_locMap_mem_intGL_iff {f : E →+* E'} (h : u.comap f = w)
     {g : GL n (IsDedekindDomain.HeightOneSpectrum.adicCompletion E w)} :
     .map (locMap f h) g ∈ intGL n v.integer ↔ g ∈ intGL n v.integer := by
