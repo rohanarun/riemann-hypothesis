@@ -51,6 +51,7 @@ variable {R ι ι' ι'' : Type*} [CommRing R] {w : ι → ℤ} {w' : ι' → ℤ
 
 /-- The part of degree `0` of a matrix `A`, for weights `w'` on the rows and `w` on the columns:
 the entries `(i, k)` with `w' i = w k` are kept and the others are replaced by `0`. -/
+/-- Integral primitive matrix helper in `GradedLattice`. -/
 def degreeZeroPart (w' : ι' → ℤ) (w : ι → ℤ) (A : Matrix ι' ι R) : Matrix ι' ι R :=
   of fun i k ↦ if w' i = w k then A i k else 0
 
