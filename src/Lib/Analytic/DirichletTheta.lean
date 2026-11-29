@@ -517,7 +517,8 @@ lemma integral_norm_thetaSeries_div (hχ_ne : χ ≠ 1) (hχ_parity : χ (-1) = 
   have h_inj : InjOn (fun u : ℝ ↦ (q * u)⁻¹) (Ioo 0 r) := fun u _ v _ h ↦ by simp_all [hq.ne']
   have h_invariant (u : ℝ) (hu : u ∈ Ioo 0 r) : |-q / (q * u) ^ 2| • f (q * u)⁻¹ = f u := by
     have hu_pos : 0 < u := hu.1
-    simp only [f, norm_thetaSeries_inv hχ_ne hχ_parity hχ hu_pos, neg_div, abs_neg, smul_eq_mul]
+    simp only [f, norm_thetaSeries_inv hχ_ne hχ_parity hχ hu_pos,
+      neg_div, abs_neg, smul_eq_mul]
     rw [abs_of_pos (by positivity)]
     field
   have h_fold : ∫ u : ℝ in Ioi r, f u = ∫ u : ℝ in Ioc 0 r, f u := by
