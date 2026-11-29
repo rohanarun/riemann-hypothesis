@@ -466,9 +466,20 @@ lemma reciprocity_mod_ell {a : ℕ} (ha : l.Coprime a) (ha_one : a ≡ 1 [MOD N]
     simpa [DFunLike.ext_iff] using
       exists_extend (O ∙ κ τ).subtype.toAddMonoidHom (μ.comp (b.coord i)) (by aesop_cat)
   choose L hL using extend
+/-- Obtain a Kummer coboundary witness for each coordinate map `L i` from a
+vanishing cocycle `κ`. -/
+private lemma exists_galUnitsRep_sub_of_vanishingCocycle
+    {M : Type} [AddCommGroup M] [Module O M] {κ : Gal(Ω/ℚ) → M}
+    (hκ : κ ∈ vanishingCocycles (cyclotomicPowDirichlet l (e + 1) ψ) M
+      (inertiaOff N l T)) (hκ_tors : ∀ g : Gal(Ω/ℚ), l • κ g = 0)
+    (L : M →+ DiscreteUnits Ω) :
+    ∃ r : DiscreteUnits Ω, ∀ g : cycloGalGroup (N * l),
+      L (κ g) = galUnitsRep g r - r :=
+  exists_apply_eq_galUnitsRep_sub hκ hκ_tors L
+
   have kummer i :
       ∃ r : DiscreteUnits Ω, ∀ g : cycloGalGroup (N * l), L i (κ g) = galUnitsRep g r - r :=
-    exists_apply_eq_galUnitsRep_sub hκ hκ_tors (L i)
+    exists_galUnitsRep_sub_of_vanishingCocycle hκ hκ_tors (L i)
   choose r hr using kummer
   have reciprocity i : ∃ m : (ZMod (N * l))ˣ → ℤ,
       (∀ u, ordRat ℚ B (galUnitsRep (σ u) (l • r i)) = m u) ∧
