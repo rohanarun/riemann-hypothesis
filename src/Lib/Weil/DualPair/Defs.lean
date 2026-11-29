@@ -81,6 +81,7 @@ variable {E : Type*} [Field E] [CMType E] [WeilData E]
 
 /-- For sign vectors s on n and s′ on n′, the sign vector on n′ × n given by the products
 s′(i)s(j). -/
+/-- Weil pairing helper in `Defs`. -/
 abbrev homSigns (s : n → ℤˣ) (s' : n' → ℤˣ) : n' × n → ℤˣ := pairSign 1 s' s
 
 /-- A matrix x read as the function (i, j) ↦ x_{ij} on pairs (row, column). -/
