@@ -112,6 +112,20 @@ lemma inclXFin_scalarFin_map_evalAt {Y : Grading V N X s} {z : unitary (𝔸f E)
     simpa [Matrix.mulVec_single_one, Matrix.col, hz, Pi.single_apply, Matrix.one_apply, hij,
       eq_comm] using h
 
+/-- For a lattice `V.lattice x` splitting along `X` at `w`, any `y ∈ V.lattice x`
+and integral unitary adele `z` satisfy `y + (z.val - 1) • ((idem {w} + idem {star w}) •
+(y - Y.stringProj y)) ∈ V.lattice x`. -/
+private lemma add_smul_idem_sub_stringProj_mem_lattice {E X ι : Type} [Field E] [CMType E]
+    [Fintype ι] [DecidableEq ι] [Fintype X] [DecidableEq X] {ε : ι → ℤˣ} {s : ℕ}
+    {N : E} {V : Space E ι ε} {Y : Grading V N X s} {w : FinPlace E} {x : Gf E ι}
+    (h_split : Y.LatticeSplitsAt w x) {z : unitary (𝔸f E)} (hz_int : z.val ∈ Ô E)
+    {y : ι → 𝔸f E} (hy : y ∈ V.lattice x) :
+    y + (z.val - 1) • ((idem {w} + idem {star w}) • (y - Y.stringProj y)) ∈
+      V.lattice x := by
+  -- The two components of the part of `y` in `X`, at `w` and at `w̄`, lie in the lattice.
+  exact add_mem hy ((V.lattice x).smul_mem ⟨_, sub_mem hz_int (one_mem _)⟩ (add_mem
+    (h_split.idem_smul_sub_stringProj_mem hy) (h_split.conj.idem_smul_sub_stringProj_mem hy)))
+
 /-- Let `x` be a point of the finite adelic unitary group `Gf E ι` whose lattice, spanned by the
 columns of `V.xFin * x`, splits along `X` at a place `w ≠ w̄`: there its projection to `X^⊥` lies in
 the lattice. Let `z` be an integral unitary adele that is `1` off `w` and `w̄`. Then the conjugate
@@ -135,9 +149,7 @@ lemma LatticeSplitsAt.conj_scalarFin_mem {Y : Grading V N X s} {w : FinPlace E} 
       have h_off : z.val u = 1 := hz_off u hu fun h_eq ↦ hu' (eq_star_of_eq_star h_eq.symm)
       simp [h_off]
     rw [inclXFin_scalarFin_mulVec, h_supp, mul_smul, add_smul]
-    -- The two components of the part of `y` in `X`, at `w` and at `w̄`, lie in the lattice.
-    exact add_mem hy ((V.lattice x).smul_mem ⟨_, sub_mem hz_int (one_mem _)⟩ (add_mem
-      (h_split.idem_smul_sub_stringProj_mem hy) (h_split.conj.idem_smul_sub_stringProj_mem hy)))
+    exact add_smul_idem_sub_stringProj_mem_lattice h_split hz_int hy
   · -- The conjugate is trivial at a place other than `w` and `w̄`, where `z` is `1`.
     have h_scaling : atPlace u (Y.inclXFin (scalarFin X z)) = 1 := by
       simpa [atPlace] using inclXFin_scalarFin_map_evalAt (hz_off u hu hu')
