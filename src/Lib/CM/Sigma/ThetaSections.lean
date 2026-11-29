@@ -217,6 +217,7 @@ lemma g₃_eq : C.g₃ = 4 * ℘[C.periodPair] C.t ^ 3 - C.g₂ * ℘[C.periodPa
 `Λ` equals a₁⁴ − 64. -/
 lemma disc_eq : C.g₂ ^ 3 - 27 * C.g₃ ^ 2 = C.a₁ ^ 4 - 64 := by grind [g₃_eq, a₁_sq, g₂_eq]
 
+/-- When `l ∈ C.Λ`, `C.translatedX (z + l)` equals `C.translatedX z`. -/
 lemma translatedX_add_of_mem (z : ℂ) {l : ℂ} (hl : l ∈ C.Λ) :
     C.translatedX (z + l) = C.translatedX z := by
   rw [translatedX, translatedX, add_right_comm, C.weierstrassP_add_coe (z + C.t) ⟨l, hl⟩]
@@ -631,6 +632,8 @@ entire function equal to yθ³ off t + Λ. The factors θ, σ², G are sections 
 noncomputable def monomialSection (x : ℕ × ℕ × ℕ) : ℂ → ℂ :=
   C.θ ^ x.1 * ((C.σ ^ 2) ^ x.2.1 * C.translatedYThetaCube ^ x.2.2)
 
+/-- For any exponent triple `e`, `C.monomialSection e` is differentiable
+over `ℂ`. -/
 @[fun_prop]
 lemma differentiable_monomialSection (e : ℕ × ℕ × ℕ) : Differentiable ℂ (C.monomialSection e) := by
   fun_prop [monomialSection, translatedYThetaCube]
