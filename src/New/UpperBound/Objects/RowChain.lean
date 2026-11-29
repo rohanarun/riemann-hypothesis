@@ -42,6 +42,7 @@ open New Space LevelPlaces Matrix Fin Units
 
 /-- The number, from 0 to j, of the block containing an index: 0 on R and l on the l-th copy of
 T. -/
+/-- Row-chain character product helper in `RowChain`. -/
 def New.blockNumber {R T : Type} : ∀ j : ℕ, BlockIndex R T j → Fin (j + 1)
   | 0 => 0
   | j + 1 => castSucc ∘ blockNumber j ⊕ᵥ fun _ ↦ last (j + 1)
