@@ -57,6 +57,7 @@ namespace New
 
 /-- If the translates `y i * B` are disjoint and `f x ≤ c * f (x * z)` for `z ∈ B`, then the sum of
 the values `f (y i)`, times the measure of `B`, is at most `c` times the integral of `f`. -/
+/-- Lattice difference bound in `KernelBound`. -/
 lemma tsum_mul_measure_le_lintegral {G I : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G]
     (μ : Measure G) [μ.IsMulLeftInvariant] {y : I → G} {B : Set G}
     (hB : MeasurableSet B) (h_disjoint : ∀ i j : I, ∀ z ∈ B, ∀ z' ∈ B, y i * z = y j * z' → i = j)
