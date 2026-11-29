@@ -449,8 +449,9 @@ lemma constTerm_congr_rat (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b)
         w.val (Y'.stringReversal b) (Y.stringReversal a) =
           w'.val (Y'.stringReversal b) (Y.stringReversal a) :=
       neg_eq _ _ (by simpa [hd, gradeOf_stringReversal] using h)
-    simp +contextual [homBicharacter_eq, trace, Matrix.mul_apply, formAdjoint_apply Y Y', hu,
-      vecToMatrix, rev_eq]
+    simp only [homBicharacter_eq, trace, Matrix.mul_apply, formAdjoint_apply Y Y', hu,
+      vecToMatrix]
+    simp [rev_eq]
   rw [integrand, integrand, phase]
 
 /-- For weights `d` odd under the string reversal of `Y'`, the constant term at the chosen
