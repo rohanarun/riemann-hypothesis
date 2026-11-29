@@ -63,6 +63,7 @@ lemma Grading.exists_inclXFin_sub_one_eq {u : unitary (𝔸f E)} (hL : Y.SpansLa
   -- `X ⊕ Unit`. These are the rows `R` of `k`, the last divided by `star π` when `s` is odd.
   obtain ⟨k, hk, xFin_eq⟩ := hL
   set e : (X ⊕ Unit) ⊕ Fin s ≃ ι := Y.indexEquiv with he
+  -- Extract rows on `X ⊕ Unit` from `k` along the index equivalence `e`.
   set R : Matrix (X ⊕ Unit) ι (𝔸f E) := of fun x ↦ k.val (e (Sum.inl x)) with hR
   refine ⟨R, fun x ↦ hk.isIntMatrix _, fun h ↦ ?_⟩
   have h_conj : (Y.inclXFin h).val.val - 1 =
