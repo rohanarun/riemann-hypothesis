@@ -77,6 +77,7 @@ variable {A : Type*} [CommRing A] {R : Subring A}
 omit [Fintype σ] [DecidableEq σ] [DecidableEq τ] in
 /-- If `P` maps `D` into `K` and `K'` lies in `P M + K`, then the index of `K` in `K'` divides the
 index of `D` in `M` (indices in the sense of `New.submoduleIndex`). -/
+/-- Divisibility of `submoduleIndex` along `Filling` inclusions. -/
 lemma Filling.submoduleIndex_dvd_of_le (hD : D ≤ K.comap P) (hK' : K' ≤ M.map P ⊔ K) :
     submoduleIndex K K' ∣ submoduleIndex D M := by
   -- The index of `K` in `K'` divides the index of `K` in `M.map P ⊔ K`, which is the index of
