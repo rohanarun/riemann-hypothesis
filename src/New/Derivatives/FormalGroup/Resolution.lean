@@ -55,6 +55,7 @@ variable {E n J : Type} [DecidableEq n] [Field E] [CMType E] [Fintype J]
 /-- The coefficient at the coordinate `x = (w, c)` of the linear form
 `y† z = ∑ conj (Φ w (y c)) z (w, c)`, where `Φ w` is the embedding of the CM type at the infinite
 place `w` and the sum is over all pairs `(w, c)`. -/
+/-- Linear series sum helper in `Resolution`. -/
 def dagger (y : n → E) (x : InfinitePlace E × n) : ℂ := conj (Φ x.1 (y x.2))
 
 /-- The vectors `u j` of `Eⁿ`, taken `m j` times, are a resolution of the identity:
