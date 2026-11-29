@@ -205,10 +205,10 @@ lemma continuous_lintegral_of_compact_support {X Z : Type*} [TopologicalSpace X]
   exact continuous_ofReal.comp <| continuousOn_univ.1 <|
     continuousOn_integral_of_compact_support hk (by fun_prop) fun x y _ ↦ h_zero x y
 
-omit [MeasureSpace A] [Place A] in
 /-- Let F ≥ 0 be jointly continuous in a skew element x of A and y in Z, vanishing for y outside
 a compact set k, and let ζ be finite on compact sets. Then x ↦ ∫ F(x, y) dζ(y) is continuous and
 finite. -/
+omit [MeasureSpace A] [Place A] in
 lemma continuous_lintegral_and_lt_top {Z : Type*} [MeasurableSpace Z] {ζ : Measure Z}
     [TopologicalSpace Z] [T2Space Z] [BorelSpace Z] [IsFiniteMeasureOnCompacts ζ] {k : Set Z}
     {F : skewAdjoint A → Z → NNReal} (hk : IsCompact k) (hF : Continuous ↿F)
