@@ -53,7 +53,6 @@ unspecified. Source: B. Gross, Algebraic modular forms, Israel J. Math. 113 (199
 
 /-! ## The harmonic theta lift of definite spaces as a multiple of the algebraic lift -/
 
-namespace New
 
 section DefiniteLift
 
@@ -74,7 +73,7 @@ lemma IsHCParam.image_comp_eq (h : IsHCParam κ ec l) (w : InfinitePlace E) (f :
 /-- For an infinite place `w`, the union of the shifted entries of `l` and
 `doubledBlock (card n' - card n)` equals the image of the rank-`n'` shifted
 Harish-Chandra entries over `range (card n')`. -/
-private lemma shiftedEntry_union_doubledBlock_eq (hl : IsHCParam κ ec l)
+private lemma New.shiftedEntry_union_doubledBlock_eq (hl : IsHCParam κ ec l)
     (h_lt : card n < card n')
     (sum_eq : ∀ (w : InfinitePlace E) (p : ℕ),
       ∑ x ∈ Ioo p (card n'), κ w x = ∑ x ∈ Ioc p (card n), κ w x)
@@ -145,7 +144,7 @@ lemma IsHCParam.paramsCorrespond_iff (hl : IsHCParam κ ec l) (hκ : IsLiftWeigh
   have h_entries (w : InfinitePlace E) :
       univ.image (shiftedEntry (eb w) (card n') (l w)) ∪ doubledBlock (card n' - card n) =
         (range (card n')).image (entry w) :=
-    shiftedEntry_union_doubledBlock_eq hl h_lt sum_eq entry h_low h_high w
+    New.shiftedEntry_union_doubledBlock_eq hl h_lt sum_eq entry h_low h_high w
   constructor
   · intro h_rule w
     refine ⟨(h_rule w).hasGap_right.injective, fun r ↦ ?_⟩
