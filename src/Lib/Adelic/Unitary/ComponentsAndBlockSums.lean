@@ -105,18 +105,18 @@ lemma _root_.Disjoint.conjClosure_right {S T : Set (FinPlace E)}
   rw [Set.disjoint_left] at h ⊢
   grind [star_star]
 
-@[fun_prop]
 /-- Evaluating a finite unitary adelic element at a finite place `w` is
 continuous. -/
+@[fun_prop]
 lemma Gf.continuous_atPlace : Continuous (Gf.atPlace (n := n) w) := by
   simp only [atPlace, MonoidHom.coe_comp]
   fun_prop
 
 variable {S w}
 
-@[ext]
 /-- Two elements of `Gf E n` are equal if their evaluations at every finite
 place `w` agree. -/
+@[ext]
 lemma Gf.ext (h_eq : ∀ w : FinPlace E, g.atPlace w = k.atPlace w) : g = k :=
   Subtype.ext (GL_ext_evalAt h_eq)
 
@@ -161,9 +161,9 @@ lemma Gf.mem_supportedOn :
     g ∈ supportedOn n S ↔ ∀ w : FinPlace E, w ∉ S → star w ∉ S → g.atPlace w = 1 := by
   simp [supportedOn]
 
-@[simp low]
 /-- An element `g` lies in `trivialOn n S` if and only if its evaluation at
 every place in `S` is `1`. -/
+@[simp low]
 lemma Gf.mem_trivialOn : g ∈ trivialOn n S ↔ ∀ w ∈ S, g.atPlace w = 1 := by simp [trivialOn]
 
 /-- By unitarity, the component at `w̄` is `1` if and only if the component at `w` is. -/
