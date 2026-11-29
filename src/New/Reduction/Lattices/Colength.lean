@@ -46,7 +46,6 @@ lemma ColengthDvd.of_le (hMN : M ≤ N) : ColengthDvd M N z := fun _ _ hΦ ↦
   ⟨1, by simp, fun i ↦ by simpa [Matrix.one_apply] using hMN (hΦ i)⟩
 
 /-- Enlarging the target submodule preserves a colength divisibility bound. -/
-/-- Enlarging the target submodule preserves a colength divisibility bound. -/
 lemma ColengthDvd.mono_right (hMN : ColengthDvd M N z) (hNP : N ≤ P) :
     ColengthDvd M P z := fun n Φ hΦ ↦
   (hMN n Φ hΦ).imp fun _ ⟨hm_det, hm_mem⟩ ↦ ⟨hm_det, fun i ↦ hNP (hm_mem i)⟩
