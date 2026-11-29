@@ -114,13 +114,13 @@ def G.det : G E s →* unitary (𝔸 E) :=
   (U.det (isUnit_stdForm.map detMonoidHom)).comp (toUnitary : G E s ≃* U (stdForm E s)).toMonoidHom
 
 variable (g : G E s) in
-@[simp]
 /-- Coercing `g.det` to `𝔸 E` equals `g.adeleMatrix.det`. -/
+@[simp]
 lemma G.coe_det : g.det.val = g.adeleMatrix.det := rfl
 
 variable (g : G E s) in
-@[simp↓]
 /-- The finite adelic part of `(g.det : 𝔸 E)` equals `(g.2).det`. -/
+@[simp↓]
 lemma G.det_snd : (g.det : 𝔸 E).2 = (g.2 : Matrix n n (𝔸f E)).det :=
   (RingHom.snd (NumberField.InfinitePlace E → ℂ) (𝔸f E)).map_det g.adeleMatrix
 
