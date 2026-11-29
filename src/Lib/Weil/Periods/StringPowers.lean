@@ -97,7 +97,7 @@ lemma stringMap_factor_mul_powerCoeff (Y' : Grading V' N X' (s - 1))
   rw [h_factor]
   have h_nonneg (hi : 2 * i < s) : Y.powerCoeff i = Y.genericConst.val ^ (i - s / 2 : ℤ) :=
     Y.powerCoeff_of_lt hi rfl
-  -- The grade of `𝔢 ^ i` is positive, `0` or negative.
+  -- Split on the grading length comparison `2 * i + 1 < s` vs `= s` vs `> s`.
   obtain h | h | h := lt_trichotomy (2 * i + 1) s
   · have h_right : Y'.powerCoeff i = Y'.genericConst.val ^ (e + (i - s / 2) : ℤ) :=
       Y'.powerCoeff_of_lt (by omega) (by omega)
