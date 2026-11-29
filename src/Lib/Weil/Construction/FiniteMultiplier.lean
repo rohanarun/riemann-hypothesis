@@ -216,12 +216,12 @@ lemma traceOneAdele_mem : traceOneAdele ∈ Ô E := algebraMap_mem_Ô.mpr isInte
 lemma traceOneAdele_add_star : traceOneAdele + star traceOneAdele = (1 : 𝔸f E) := by
   simp [traceOneAdele, WeilData.traceOne, ← map_add, ← add_div]
 
-omit [WeilData E] in
 /-- Twice the finite adele `½` is `1`. -/
+omit [WeilData E] in
 lemma two_mul_half : 2 * half = (1 : 𝔸f E) := by norm_num [half, two_mul, ← map_add]
 
-omit [WeilData E] in
 /-- The finite adele `½` is fixed by the involution `star`. -/
+omit [WeilData E] in
 lemma star_half : star (half : 𝔸f E) = half := by simp [half]
 
 attribute [grind .] traceOneAdele_add_star two_mul_half star_half
@@ -337,8 +337,8 @@ lemma star_mulVec_dotProduct_mulVec [DecidableEq ι] (g : Gf E ι) (x y : ι →
     star (g.val.val *ᵥ x) ⬝ᵥ g.val.val *ᵥ y = star x ⬝ᵥ y := by
   simpa using U.form_mulVec_mulVec g x y
 
-omit [Fintype ι] in
 /-- The standard lattice `Ô ^ ι` is stable under multiplication by elements `r` of `Ô`. -/
+omit [Fintype ι] in
 lemma smul_mem_stdLattice {x : ι → 𝔸f E} {r : 𝔸f E} (hr : r ∈ Ô E) (hx : x ∈ stdLattice E ι) :
     r • x ∈ stdLattice E ι := fun i ↦ mul_mem hr (hx i)
 
@@ -815,9 +815,9 @@ lemma glMultiplier_mul_of_map_evalAt_eq_one
   · have h_comp : (b * b').map (evalAt w) = b.map (evalAt w) := by rw [map_mul, hb', mul_one]
     simp [h_local h_comp, v_det_saturatingElem_eq_one hb']
 
-omit [WeilData E] in
 /-- For a bijection `e : n ≃ ι ⊕ κ` and `x`, `y` in `GL_ι(Ô)`, `GL_κ(Ô)`, the block diagonal
 matrix of `x` and `y`, relabelled along `e`, lies in `GL_n(Ô)`. -/
+omit [WeilData E] in
 lemma reindexGL_blockGL_mem_intGL [DecidableEq κ] {n : Type*} [Fintype n] [DecidableEq n]
     (e : n ≃ ι ⊕ κ) {x : GL ι (𝔸f E)} {y : GL κ (𝔸f E)} (hx : x ∈ intGL ι (Ô E))
     (hy : y ∈ intGL κ (Ô E)) : reindexGL e.symm (blockGL (x, y)) ∈ intGL n (Ô E) := by
@@ -884,12 +884,12 @@ lemma glMultiplier_eq_pow_of_local {y : (Matrix ι ι (LocField w))ˣ}
     rw [ideleAbs_locFullIdele, ← h_norm, Real.sqrt_inv, Complex.ofReal_inv]
   rw [glMultiplier, chiFin_congr h_val, map_pow, h_unif]
 
-omit [WeilData E] in
 /-- Let `g`, `u` be invertible `ι × ι` matrices over the finite adeles `𝔸f E`, with `u` saturating
 `g` over integral matrices (`New.IsSaturating`): `u` and `g u` have entries in `Ô`, and
 `u⁻¹ = l + m g` for some matrices `l`, `m` over `Ô`. Then the vectors `x` of the lattice `Ô^ι`
 (`New.stdLattice`) with `g x` in `Ô^ι` are exactly those with `u⁻¹ x` in `Ô^ι`, that is,
 `Ô^ι ∩ g⁻¹ Ô^ι = u Ô^ι`. -/
+omit [WeilData E] in
 lemma IsSaturating.setOf_mulVec_mem_stdLattice (h : IsSaturating (Ô E).matrix g u) :
     {x : ι → 𝔸f E | g *ᵥ x ∈ stdLattice E ι ∧ x ∈ stdLattice E ι} =
       u⁻¹.val.mulVec ⁻¹' stdLattice E ι := by
