@@ -247,11 +247,19 @@ lemma HasBoundedOrbit.of_forall [HasPrimitiveRoot5040 E] {Y : Grading V N X s} {
     {x : Gf E ι} (h_bounds : ∀ r ∈ Y.besselFin,
       Y.IsGraded (V.lattice (r * x)) → Y.HasLatticeBounds q k (r * x)) :
     Y.HasBoundedOrbit q k x := by
+  obtain ⟨u, hu_bessel, h_graded⟩ := exists_besselFin_mem_isGraded Y x
+  exact ⟨u, hu_bessel, h_graded, h_bounds u hu_bessel h_graded⟩
+
+/-- For a point `x : Gf E ι` and `Y : Grading V N X s`, obtain an element `u : Gf E ι`
+in `Y.besselFin` such that `Y.IsGraded (V.lattice (u * x))`. -/
+private lemma exists_besselFin_mem_isGraded {E X ι : Type} [Field E] [CMType E]
+    [Fintype ι] [DecidableEq ι] [Fintype X] [DecidableEq X] {ε : ι → ℤˣ} {s : ℕ}
+    {N : E} {V : Space E ι ε} (Y : Grading V N X s) (x : Gf E ι) :
+    ∃ u ∈ Y.besselFin, Y.IsGraded (V.lattice (u * x)) := by
   obtain ⟨u, hu, h_graded⟩ :
       ∃ u : Gf E ι, ((1, u) : G E ε) ∈ Y.unipotent ∧ Y.IsGraded (V.lattice (u * x)) :=
     Y.exists_isGraded x
-  have hu_bessel : u ∈ Y.besselFin := Y.unipotent_le_besselGroup hu
-  exact ⟨u, hu_bessel, h_graded, h_bounds u hu_bessel h_graded⟩
+  exact ⟨u, Y.unipotent_le_besselGroup hu, h_graded⟩
 
 /-- Let the lattice of `1`, spanned by the finite frame `V.xFin`, have the basis
 `gradedLatticeBasis` with parameters `a`, `π`, `u`. If the orbit of the finite point `x` under the
