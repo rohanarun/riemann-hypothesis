@@ -42,6 +42,7 @@ namespace New
 `v ≥ 0`, and let `Φ s` be its transform `∫₀^∞ R(v) e^{(1 - s) v} dv` in `re s > 2`. Then, for such
 `s`, the function `(-v)^k R(v) e^{(1 - s) v}` is integrable on `(0, ∞)`, and its integral is the
 `k`-th derivative of `Φ` at `s`. -/
+/-- Quotient exponential bound in `Tauberian`. -/
 lemma iteratedDeriv_transform {R : ℝ → ℝ} {C : ℝ} {Φ : ℂ → ℂ} (hR : Measurable R)
     (R_le : ∀ v : ℝ, 0 ≤ v → |R v| ≤ C * rexp v)
     (Φ_eq : ∀ s : ℂ, 2 < s.re → Φ s = ∫ v in Ioi (0 : ℝ), R v * cexp ((1 - s) * v)) (k : ℕ) (s : ℂ)
