@@ -104,6 +104,7 @@ noncomputable def zeroTermFin (D : V.Splitting V₀ p) : 𝒮 V →L[ℂ] 𝒮 V
 /-- With `g` the adapted point chosen in the definition, `zeroTermFin D` undoes the finite part
 `g.2` of `g`, projects on the real vacuum (`V.projReal`), applies the Weil operator `V.ω g` and
 takes the zero term. -/
+/-- Edge-pair string map helper in `EdgePairEvaluation`. -/
 lemma zeroTermFin_eq (D : V.Splitting V₀ p) {g : G E s}
     (hg : g = (D.exists_isAdapted_and_frame_eq 1).choose) (f : 𝒮 V) :
     zeroTermFin D f = D.zeroTerm (V.ω g (V.projReal (V.ω (1, g⁻¹.2) f))) := by
