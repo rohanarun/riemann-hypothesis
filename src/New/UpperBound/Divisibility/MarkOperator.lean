@@ -185,6 +185,9 @@ theorem exists_orbit_of_mem_aPlaces {P : Parameters} {p : ℕ} (D : Data P) [Fac
   set o : ℕ := D.o₀ p
   let c : D.Φ := D.placeOfInt (-p) ^ o
   have : NeZero (orderOf c) := .of_pos (orderOf_pos _)
+  set o : ℕ := D.o₀ p
+  let c : D.Φ := D.placeOfInt (-p) ^ o
+  have : NeZero (orderOf c) := .of_pos (orderOf_pos _)
   refine ⟨fun i ↦ c ^ i.val * τ, fun _ _ ↦ ?_, fun i ↦ ?_, fun σ ↦ ?_⟩
   · simp [c, pow_inj_mod, ← natCast_eq_natCast_iff']
   · simp [c, _root_.pow_succ', val_add, val_one_eq_one_mod, mul_assoc]
