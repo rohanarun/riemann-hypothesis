@@ -188,6 +188,7 @@ lemma commute_offAction_localAction (hK : maxCompactAt n w ≤ K) (hJ : J ≤ lo
   have h_comm : Commute ((offRep hw ρ).asAlgebraHom a) ((localRep hw ρ).asAlgebraHom u) :=
     Representation.commute_asAlgebraHom_of_forall_commute _
         (fun x ↦ (commute_localRep_offRep hw ρ x a).symm) u
+  -- Evaluate on `y` and rewrite both sides via `coe_offAction_apply` and `coe_localAction_apply`.
   ext y
   simpa [coe_offAction_apply, coe_localAction_apply] using LinearMap.congr_fun h_comm.eq y
 
