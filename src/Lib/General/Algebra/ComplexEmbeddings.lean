@@ -66,7 +66,7 @@ lemma New.exists_ringEquiv_extend {L : Type} {K : Type*} [Field L] [IsAlgClosed 
   have ht_card : #L = #t := by
     simpa using cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt _ ht mk_le_aleph0
       (h_uncountable.trans_eq h_mk)
-  obtain ⟨e⟩ : Nonempty (s ≃ t) := Cardinal.eq.1 (by rw [← hs_card, ← ht_card, h_mk])
+  obtain ⟨e⟩ := Cardinal.eq.1 (by rw [← hs_card, ← ht_card, h_mk])
   -- The bijection of transcendence bases extends to a field isomorphism over `K`.
   obtain ⟨σ, hσ, -⟩ := hs.exists_ringEquiv_comp_algebraMap ht (RingEquiv.refl K) e
   exact ⟨σ, fun a ↦ RingHom.congr_fun hσ a⟩
