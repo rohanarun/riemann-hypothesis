@@ -625,9 +625,8 @@ private lemma isSmallForm_iff_forall_eval_map_eq_zero_of_ne_zero [Field k]
     (fun u ↦ ⟨(u : V), by simp⟩) hq f']
   simp [f', he_pos.ne', or_iff_not_imp_right]
 
-/-- In chart `c`, a homogeneous polynomial of degree `D.paddedNorm ^ j` over
-`v.valuationSubring` reduces into the ideal `J` of reduced points iff it is a
-small form of degree `j` at `c`. -/
+/-- Characterize membership of `f.val.map φ` in the chart ideal `J` as `x.IsSmallForm c j f`
+for a small form of degree `j` at `c`. -/
 private lemma mem_ideal_chart_iff_isSmallForm [Field k]
     {φ : v.valuationSubring →+* k} (hφ : Surjective φ)
     (h_good : HasGoodReduction x.automorphyForm x.multiplier v D.paddedNorm)
@@ -680,7 +679,6 @@ lemma isCutOutAt_reduction [Field k] {φ : v.valuationSubring →+* k} (hφ : Su
   have h_ideal (j : ℕ) (f : homogeneousSubmodule D.dualTorsion v.valuationSubring
       (D.paddedNorm ^ j)) : f.val.map φ ∈ J ↔ x.IsSmallForm c j f :=
     mem_ideal_chart_iff_isSmallForm hφ h_good hq_coords c j f
-      f.property.eval₂_const_mul, div_eq_inv_mul]
   have h_lift (d : ℕ) : Surjective fun f : homogeneousSubmodule D.dualTorsion v.valuationSubring d ↦
       (⟨f.val.map φ, f.property.map φ⟩ : homogeneousSubmodule D.dualTorsion k d) :=
     surjective_map_homogeneous hφ d
