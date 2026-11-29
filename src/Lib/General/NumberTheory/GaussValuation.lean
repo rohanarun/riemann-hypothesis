@@ -278,7 +278,8 @@ lemma gaussVal_mul (f g : (intQpBar ℓ)[X]) :
     gaussVal ρ (f * g) = gaussVal ρ f + gaussVal ρ g := by
   obtain ⟨y, -, hy⟩ := exists_forall_ellVal_eval_eq_gaussVal ρ ![f, g, f * g]
   calc gaussVal ρ (f * g) = ellVal ((f * g).eval y).val := (hy 2).symm
-    _ = ellVal (f.eval y).val + ellVal (g.eval y).val := by rw [eval_mul, ellVal_val_mul]
+    _ = ellVal (f.eval y).val + ellVal (g.eval y).val :=
+      by rw [eval_mul, ellVal_val_mul]
     _ = gaussVal ρ f + gaussVal ρ g := congrArg₂ (· + ·) (hy 0) (hy 1)
 
 /-- The Gauss valuation of a finite product of polynomials is the sum of their Gauss valuations. -/
