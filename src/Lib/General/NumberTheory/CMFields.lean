@@ -47,6 +47,7 @@ lemma New.isCMField_intermediateField {E L : Type*} [Field E] [NumberField E] [I
     [Field L] [NumberField L] [IsCMField L] [Algebra E L] (K : IntermediateField E L) :
     IsCMField K := by
   have h_complex : IsTotallyComplex K := isTotallyComplex_of_algebra E K
+  -- Any subfield of a CM field `L` lies inside its maximal real or CM subfield.
   have h_le : K.toSubfield ≤ TauCeti.NumberField.maximalRealOrCMSubfield L := by
     rw [TauCeti.NumberField.maximalRealOrCMSubfield_eq_top_of_isCMField]
     exact le_top
