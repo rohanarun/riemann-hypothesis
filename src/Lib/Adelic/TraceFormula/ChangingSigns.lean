@@ -174,8 +174,7 @@ lemma posDef_mul_interpolate_iff {ν : ℚ} {β : Matrix n n E} (h : IsEllipticS
   obtain ⟨k, d, -, h_diag, -⟩ := exists_eigenbasis_diag_form h w 1
   have h_scalar (i : n) : 0 < d i * (ε i : ℂ) ↔
       0 < d i * ((δ.map (Φ w)).eval (r i) * ((ε i : ℂ) * (η i : ℂ))) := by
-    rw [← mul_pos_iff_of_pos_right (h_sign i)]
-    simp only [r, mul_assoc, mul_comm, mul_left_comm]
+    simp only [← mul_pos_iff_of_pos_right (h_sign i), r, mul_assoc, mul_comm, mul_left_comm]
   rw [Matrix.map_mul, map_aeval_matrix, mul_assoc, ← map_mul, h_diag, h_diag]
   simpa [r, -interpolate_apply, eval_interpolate_univ_node] using forall_congr' h_scalar
 
