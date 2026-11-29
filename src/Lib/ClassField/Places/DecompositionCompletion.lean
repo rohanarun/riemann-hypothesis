@@ -812,6 +812,7 @@ lemma ramification_in_tower (h : IsPlaceOver A v) (U : Subgroup Γ) [hU_open : F
   have h_res_eq : residueCard (fixedFieldOf (decompGroup U A)) A =
       residueCard (fixedFieldOf (V : Subgroup (decompGroup Γ A))) A :=
     congrArg (fun F : Subfield Ω ↦ residueCard F A) h_field
+  -- Compare residue cardinalities and rational orders across equal fixed subfields.
   have h_ord_eq : ordRat (fixedFieldOf (decompGroup U A)) A =
       ordRat (fixedFieldOf (V : Subgroup (decompGroup Γ A))) A :=
     congrArg (fun F : Subfield Ω ↦ ordRat F A) h_field
