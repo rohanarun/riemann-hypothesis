@@ -437,6 +437,7 @@ lemma liftInPairs_gluedDoubleLiftDatum (v : ∀ j : ℕ, (D.homX j).finitePart) 
               (liftFn f) (ρ (D.diagPointN (2 * i + 1)) ψ)) := by
     -- The matrix `diagN` for all of `Σ_N` is the one moved here times the one of `δ_{2i+2}`.
     have h := D.lift_schrodingerOpAt_comp ϑ (2 * i + 1) (v (2 * i + 1)) f 1 k₂⁻¹ ψ
+    -- Simplify both sides of `h` and the goal simultaneously before rewriting.
     simp only [ρ, conjEmbedGL, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_comp,
       MonoidHom.coe_ofClass, Function.comp_apply, map_inv,
       diagN_eq_sdiff_mul (N := D.N) (P := D.nonInducedPlaces) D.piNPlaces, map_mul,
