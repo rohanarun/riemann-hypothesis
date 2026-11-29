@@ -83,6 +83,7 @@ variable {E : Type*} [Field E] [NumberField E] {x : (𝔸 E)ˣ}
 
 /-- The component of an idele at an infinite place is nonzero. -/
 @[simp]
+/-- Idele modulus helper in `IdeleModulus`. -/
 lemma val_fst_apply_ne_zero (x : (𝔸 E)ˣ) (w : InfinitePlace E) : (x : 𝔸 E).1 w ≠ 0 := by
   have h_mul : (x : 𝔸 E).1 w * ((x⁻¹ : (𝔸 E)ˣ) : 𝔸 E).1 w = 1 :=
     congrFun (congrArg Prod.fst x.mul_inv) w
