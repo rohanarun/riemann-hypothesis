@@ -396,7 +396,7 @@ lemma Gauge.isPairingKernel_frameCorrelation (Γ : Gauge F) (hW : F.IsCut W) (j 
       conj_eq_self := fun σ hσ ↦ ?_
       exists_lintegral_le := fun l ↦ ?_
       isNear_of_partialCorrelation_ne_zero := fun {l g y} h_ne ↦ ?_ }
-  · exact partialCorrelation_frameCorrelation_equivariance j p q W hW l hu hv g y
+  · exact partialCorrelation_frameCorrelation_equivariance hW l hu hv g y
   · exact (commute_weylRatio hσ).mul_inv_cancel
   · -- The kernel is bounded and lives on near points, whose mass on each floor is at most the
     -- finite number `V` given by `floorMassLe_one`.
