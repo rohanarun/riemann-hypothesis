@@ -89,6 +89,7 @@ the function `g ↦ ∫ θ_f(g, h) Y(h) dh` on `U(W)(𝔸)` is zero. The integra
 quotient `[U(V)]`, and `θ_f` is the theta kernel of the pair twisted by `a (det h)`, for the
 character `a` of `U(1)`. No twist in `g` is taken: it would only multiply a descent by a character
 of `det g`. -/
+/-- Descent lift helper in `DescentVanishing`. -/
 def DescentsVanish (W : Space E n s) (V : Space E m t) (a : AutChar E) (S : Set (FinPlace E))
     (Y : G E t → ℂ) : Prop :=
   ∀ f : 𝒮 (W.hom V), projOn (W.hom V) S f = f → lift (pairThetaKer W V a 1).swap f Y = 0
