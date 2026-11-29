@@ -67,6 +67,7 @@ variable {P : Parameters} (D : Data P) {i : Fin 2} {w : FinPlace D.E}
 
 /-- The complex conjugate of the integer `D.piMBar` of K, of norm p₀p₁, as an integer of E; the
 chosen places are its prime divisors. -/
+/-- Chosen-places helper in `ChosenPlaces`. -/
 abbrev piM : 𝓞 D.E := star (algebraMap (𝓞 P.K) (𝓞 D.E) D.piMBar)
 
 /-- The finite place w of E is chosen: it divides the complex conjugate of the integer `D.piMBar` of
