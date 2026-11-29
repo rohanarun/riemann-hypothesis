@@ -86,8 +86,6 @@ variable {Ω Γ K : Type*} [Field Ω] (x : DiscreteUnits Ω)
 
 /-- Two elements of `DiscreteUnits Ω` are equal if their underlying field
 elements agree. -/
-/-- Two elements of `DiscreteUnits Ω` are equal if their underlying field
-elements agree. -/
 @[ext]
 lemma ext {x y : DiscreteUnits Ω} (h : x.toMul.val = y.toMul.val) : x = y := Units.ext h
 
@@ -96,17 +94,13 @@ multiplicative group `New.DiscreteUnits` Ω. -/
 def ofNeZero (ha : a ≠ 0) : DiscreteUnits Ω := Units.mk0 a ha
 
 /-- The underlying field element of `ofNeZero a ha` equals `a`. -/
-/-- The underlying field element of `ofNeZero a ha` equals `a`. -/
 @[simp]
 theorem val_ofNeZero (ha : a ≠ 0) : ((ofNeZero a ha).toMul : Ω) = a := rfl
 
 /-- The underlying field value of `unitsRep g x` equals `g • x.toMul`. -/
-/-- The underlying field value of `unitsRep g x` equals `g • x.toMul`. -/
 @[simp]
 lemma val_unitsRep (g : Γ) : (unitsRep g x).toMul.val = g • x.toMul := rfl
 
-/-- The underlying field value of `ofBase Γ Ω a` equals the image of
-`a.toMul` under `algebraMap K Ω`. -/
 /-- The underlying field value of `ofBase Γ Ω a` equals the image of
 `a.toMul` under `algebraMap K Ω`. -/
 @[simp]
