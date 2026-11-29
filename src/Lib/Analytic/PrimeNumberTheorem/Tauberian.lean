@@ -222,6 +222,7 @@ lemma norm_taylorCoeff_transform_sub_le_of_lipschitz (hR : Measurable R)
     rw [TauCeti.Probability.integral_id_gammaMeasure hshape hrate, H_eq,
       div_div_cancel₀ (by positivity)]
   have hvar : variance id P = (u / √(k + 1 : ℝ)) ^ 2 := by
+    -- Substitute `H` and simplify `(√(k + 1)) ^ 2 = k + 1` before closing with `field`.
     rw [TauCeti.Probability.variance_id_gammaMeasure hshape hrate, H_eq]
     simp only [div_pow, Real.sq_sqrt (by positivity : 0 ≤ (k : ℝ) + 1)]
     field
