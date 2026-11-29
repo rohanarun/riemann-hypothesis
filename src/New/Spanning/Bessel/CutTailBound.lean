@@ -434,15 +434,15 @@ private lemma bound_mul_lintegral_besselAverage_majorant_le {m : ℕ} {b : ℝ} 
         ∫⁻ y : 𝔰.G₁, ‖besselAverage l rep x v y‖ₑ ^ 2 ∂besselQuotMeasure))
     (hb_large : 2000 ≤ b) (hm : m + 99 * 𝔰.r ^ 2 ≤ 400 * 𝔰.r ^ 2)
     (hL_le : 𝔰.r + L + 1 ≤ b ^ 4) {c : ℝ}
-    (hc : ‖c‖ₑ ^ 2 * ∫⁻ y : 𝔰.G₁, ‖besselAverage l rep x v y‖ₑ ^ 2 ∂besselQuotMeasure = card I) :
+    (hc : ‖c‖ₑ ^ 2 * ∫⁻ y : 𝔰.G₁, ‖besselAverage l rep x v y‖ₑ ^ 2 ∂besselQuotMeasure = card I)
+    (hφ_meas : Measurable fun g : 𝔰.G₁ ↦ (ENNReal.ofReal ((2 / ‖g.val.val‖) ^ (9 * 𝔰.r ^ 2)))) :
     let M : ℕ := 9 * 𝔰.r ^ 2
     let φ (g : 𝔰.G₁) : ℝ≥0∞ := .ofReal ((2 / ‖g.val.val‖) ^ M)
     let Φ (y : 𝔰.G₁) : ℝ≥0∞ := ∫⁻ s, φ (x⁻¹ * (s.val.fst * y)) ∂𝔰.besselGraphMeasure
-    (hφ_meas : Measurable φ) →
     (‖c‖ₑ * (.ofReal (16 ^ M) * besselBallVolume (ε := ε) x)) *
         ∫⁻ y, ‖c‖ₑ * Φ y ∂besselQuotMeasure ≤
       .ofReal (b ^ (400 * 𝔰.r ^ 2)) * card I := by
-  intro M φ Φ hφ_meas
+  intro M φ Φ
   have hb_one : 1 ≤ b := by linarith
   calc _ = ‖c‖ₑ ^ 2 * (.ofReal (16 ^ M) * besselBallVolume (ε := ε) x) * ∫⁻ g, φ g := by
         rw [lintegral_const_mul' _ _ eNorm_ne_top,
@@ -506,8 +506,7 @@ lemma exists_isDecayMajorant_besselAverage {f m : ℕ} {b : ℝ} {x : 𝔰.G₁}
       (lintegral_decay_le_besselBallVolume x y)
   have h_integral : a * ∫⁻ y, ‖c‖ₑ * Φ y ∂besselQuotMeasure ≤
       .ofReal (b ^ (400 * 𝔰.r ^ 2)) * card I :=
-    bound_mul_lintegral_besselAverage_majorant_le h_gap hL h_volume hb_large hm hL_le hc
-      hφ_meas
+    bound_mul_lintegral_besselAverage_majorant_le h_gap hL h_volume hb_large hm hL_le hc hφ_meas
   exact ⟨fun y ↦ ‖c‖ₑ * Φ y, a,
     { measurable := measurable_const.mul hΦ_meas
       fixesLeft s hs y := congrArg (‖c‖ₑ * ·) (lintegral_besselGraph_mul_eq φ hs y)
