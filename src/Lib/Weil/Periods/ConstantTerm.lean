@@ -526,7 +526,8 @@ lemma exists_equiv_constTerm_eq_theta_slice (hd : ∀ b : ι', d (Y'.stringRever
       mul_inv_cancel_left_of_invertible, D.gram_lk, one_mulVec]
   have inj : Injective (cls ∘ D.l.mulVec) := fun a b hab ↦ by
     have h_proj : P *ᵥ D.l *ᵥ a = P *ᵥ D.l *ᵥ b := (cls_eq _ _).1 hab
-    rw [← left_inv a, h_proj, left_inv b]
+    rw [← left_inv a, ← left_inv b]
+    exact congrArg (D.lᴴ * J * J *ᵥ ·) h_proj
   have surj : Surjective (cls ∘ D.l.mulVec) := by
     rintro ⟨_, x, rfl⟩
     refine ⟨(D.kᴴ * J) *ᵥ matrixToVec x, (cls_eq _ (matrixToVec x)).2 ?_⟩
