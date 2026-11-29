@@ -93,6 +93,8 @@ def torusEval (x : n → Circle) : ℂ[n → ℤ] →ₐ[ℂ] ℂ :=
       map_mul' := by simp [zpow_add₀, prod_mul_distrib] }
 
 omit [DecidableEq n] in
+/-- Characterizes membership in `leadingMonomials l` for
+`(Multiplicative.ofAdd a, P)`. -/
 /-- The value of a Laurent polynomial `P` at `x` is the sum over the exponents `γ` of the
 coefficient at `γ` times the monomial `∏ x_a ^ γ_a`. -/
 lemma torusEval_eq_sum (x : n → Circle) (P : ℂ[n → ℤ]) :
