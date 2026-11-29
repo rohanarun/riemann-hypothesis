@@ -123,6 +123,7 @@ def holomorphicCoord : (ι → ℂ) →L[ℝ] ι → ℂ :=
   (1 +
     mulVecBilin ℝ ℝ (posProj ε) * ((starL' ℝ).toLinearEquiv.toLinearMap - 1)).toContinuousLinearMap
 
+/-- Expresses `holomorphicCoord ε x` coordinatewise as a conjugate or `x i`. -/
 lemma holomorphicCoord_eq : holomorphicCoord ε x = fun i : ι ↦
   if ε i = 1 then star x i else x i := by
   aesop (add simp [holomorphicCoord, posProj]) (add simp mulVec_diagonal)
@@ -179,9 +180,11 @@ namespace New.Fock
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ} (u : USign ε)
 
+/-- The projection `posProj ε` is idempotent under multiplication. -/
 lemma posProj_mul_posProj : posProj ε * posProj ε = posProj ε := by
   simp [posProj]
 
+/-- The conjugate transpose of `posProj ε` equals `posProj ε`. -/
 omit [Fintype ι] in
 lemma conjTranspose_posProj : (posProj ε)ᴴ = posProj ε := by
   simp [posProj]
@@ -355,6 +358,8 @@ instance isVacuum_realVac : (realHeisenberg ε).IsVacuum (normalizedVolume ι) r
   simp_rw [h_integrand, integral_const_mul, integral_exp_holomorphicCoord, mul_assoc, ← exp_add,
     neg_dotProduct, add_neg_cancel, exp_zero, mul_one]
 
+/-- The norm of `holomorphicCoord ε y` equals `‖y‖` and preserves each
+coordinate norm. -/
 @[simp]
 lemma norm_holomorphicCoord (y : ι → ℂ) : ‖holomorphicCoord ε y‖ = ‖y‖ ∧ ∀ i : ι,
   ‖holomorphicCoord ε y i‖ = ‖y i‖ := by
@@ -422,6 +427,8 @@ def realCoordSum {ι₁ ι₂ : Type*} [Fintype ι₁] [DecidableEq ι₁] [Fint
     simp [← exp_add, ← e.sum_comp, dotProduct, realVac]
     grind
 
+/-- Action of `g : USign ε` on `x` equals matrix-vector multiplication
+`g.val.val *ᵥ x`. -/
 @[simp]
 lemma unitary_smul_eq_mulVec {ε : ι → ℤˣ} (g : USign ε) (x : ι → ℂ) : g • x = g.val.val *ᵥ x := rfl
 
@@ -774,6 +781,7 @@ lemma polyVector_apply (P : MvPolynomial ι ℂ) (x : ι → ℂ) :
     polyVector ε P x = eval (holomorphicCoord ε x) P * realVac x :=
   rfl
 
+/-- The vector of the constant polynomial `1` is the vacuum `vacVector`. -/
 @[simp]
 lemma polyVector_one : polyVector ε 1 = vacVector := by
   ext x
