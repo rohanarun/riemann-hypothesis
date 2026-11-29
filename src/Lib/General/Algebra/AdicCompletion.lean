@@ -188,9 +188,9 @@ lemma isUnit_of_dvd_sub [IsAdicComplete (span {π}) R] (hy : IsUnit y) (h_dvd : 
     IsAdicComplete.le_jacobson (span {π}) (mem_span_singleton.2 h_dvd)
   simpa [sub_mul] using Ring.mem_jacobson_iff.1 h_jac ↑hy.unit⁻¹
 
-omit [Fact p.Prime] in
 /-- An `S`-algebra that is `p`-adically complete as a ring is `p`-adically complete as an
 `S`-module. -/
+omit [Fact p.Prime] in
 lemma isAdicComplete_over_base [Algebra S R] (h_complete : IsAdicComplete (span {(p : R)}) R) :
     IsAdicComplete (span {(p : S)}) R :=
   (IsAdicComplete.map_algebraMap_iff (S := R) (span {(p : S)}) R).1
