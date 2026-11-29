@@ -395,6 +395,25 @@ private lemma exists_apply_eq_galUnitsRep_sub {κ : Gal(Ω/ℚ) → M} {s : Set 
     cyclotomicPowDirichlet_smul_eq_self g.property]
   · simp [mul_smul, ← map_nsmul, hκ_tors]
 
+/-- Conclude `z = 0` from weighted coordinate formulas `h_coords` and the
+annihilator condition `h_kill` on `c ≠ 0` when `(N * l).totient` is a unit in `O`. -/
+private lemma eq_zero_of_weighted_coords
+    {M : Type} [AddCommGroup M] [Module O M] [Finite M]
+    {z : M} [Module (ZMod l) (O ∙ z)]
+    (b : Module.Basis (Fin (Module.finrank (ZMod l) (O ∙ z))) (ZMod l) (O ∙ z))
+    (m : Fin (Module.finrank (ZMod l) (O ∙ z)) → (ZMod (N * l))ˣ → ℤ)
+    (j : ZMod l)
+    (h_coords : ∀ u : (ZMod (N * l))ˣ,
+      (u.val.val ^ e * ψ u.val.val) • b.equivFun.symm (m · u * j) = z)
+    {Y : Type} [AddCommGroup Y] [Module O Y] {c : Y} (hc : c ≠ 0)
+    (h_kill : ∀ i : Fin (Module.finrank (ZMod l) (O ∙ z)),
+      (∑ u : (ZMod (N * l))ˣ, m i u * (u.val.val ^ e * ψ u.val.val : O)) • c = 0)
+    (h_totient : IsUnit ((N * l).totient : O)) : z = 0 := by
+  -- By `h_kill i` the weighted sums kill the nonzero `c`; with `h_coords`
+  -- this makes `z` killed by a unit.
+  exact eq_zero_of_forall_smul_equivFun_symm_eq b m j h_coords hc h_kill h_totient
+
+
 /-- Let `z` be an element of `M`, let `b` be a basis of `O ∙ z` over `ZMod l`, and let `j ∈ ZMod l`.
 Suppose that for every unit `u` modulo `N l` the vector with coordinates `m i u * j` in the basis
 `b`, scaled by `u ^ e ψ(u)`, is `z`. Suppose also that each weighted sum `∑_u m i u u ^ e ψ(u)`
@@ -528,7 +547,7 @@ lemma reciprocity_mod_ell {a : ℕ} (ha : l.Coprime a) (ha_one : a ≡ 1 [MOD N]
           rw [← Nat.cast_smul_eq_nsmul O, smul_smul, mul_right_comm, ← pow_succ,
             cyclotomicPowDirichlet_smul cyc_u (hκ_tors _)]
       _ = κ τ := by simp [y, ↓κ_conj, smul_smul]
-  exact kappa_eq_zero_of_weighted_coords b m j coords h_ne m_sum h_totient
+  exact eq_zero_of_weighted_coords b m j coords h_ne m_sum h_totient
 
 end ReciprocityLaw
 
