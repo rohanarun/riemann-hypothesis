@@ -224,6 +224,7 @@ private lemma out_mem_stdLevel_of_q_eq_empty (hQ : ϑ.Q = ∅) {k : ℕ}
   simpa [hQ, mem_stdLevel_iff, localLevel, Ideal.one_notMem] using
     hT t.val.out (by simp)
 
+variable {ϑ} in
 /-- Suppose that the modulus `ϑ.Q` of `ϑ` is empty (`hQ`) and that `k < D.m`. Let `T` be a finite
 set of classes of `Gf D.E (D.Y k)` modulo `levelY ϑ k`, and suppose (`hT`) that every point over `T`
 lies in `localLevel` at the places not dividing `ϑ.normQ = 1`. Then `T` has at most
