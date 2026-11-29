@@ -220,6 +220,7 @@ lemma New.exists_toPoly_eq_det_and_weylNormSq_le {a N c : Type} [Fintype a] [Dec
         one.submatrix id (Sum.inr ∘ enumSubset S) := by
     ext
     simp [Matrix.mul_apply, Matrix.one_apply]
+  -- Expand determinant along the first h columns using the minor expansion lemma.
   have h_expand (X : Matrix N (Fin h) ℂ) : F X = ∑ S : Set.powersetCard N h,
       (X.submatrix (enumSubset S) id).det *
         F ((1 : Matrix N N ℂ).submatrix id (enumSubset S)) := by
