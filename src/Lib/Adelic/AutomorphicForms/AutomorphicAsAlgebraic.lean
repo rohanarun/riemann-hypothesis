@@ -337,6 +337,7 @@ theorem integral_mul_eq_classIntegral_toAlgFormFun (K : Subgroup (Gf E n)) [hK :
 `ρ = conjWeylRep κ e`, `v⁺ = highestVector κ l`, then the integral of `Φ` times `ofAlgForm l s φ`
 over `Γ \ G` is `(dim ρ * stdLevelIndex K)⁻¹` times the integral of `g ↦ L g (φ g)` over `Γ \ G_f`,
 normalised by `vol K = 1`. -/
+/-- Integral of `Φ * ofAlgForm l s φ` over `Γ \ G` as a scaled `classIntegral`. -/
 lemma integral_mul_eq_classIntegral [hV : V.IsStd] (h_param : IsHCParam (n := n) κ e l)
     (K : Subgroup (Gf E n)) [IsLevel K] {Φ : G E s → ℂ} (hΦ : V.IsAutomorphic Φ)
     (L : Gf E n → (WeylIndex n κ → ℂ) →ₗ[ℂ] ℂ)
