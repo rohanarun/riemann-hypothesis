@@ -76,6 +76,35 @@ derivative `F 1 * (2 γ - log (A / (k π²)) - (log |Δ|) / 6)` at `1`, `γ` bei
 the term `l = 0` is `0`, since `0 ^ (-s) = 0` in Lean. For `k = 1` this is the expansion
 `∑ (|l|² / A)^(-s) = π / (s - 1) + π (2 γ - log (A |Δ|^(1/6) / π²)) + o(1)` as `s` decreases to
 `1`. -/
+/-- Right derivative at `1` of the `k`-power and Epstein-zeta combination defining
+the Kronecker limit slope in `New.kronecker_limit`. -/
+private lemma hasDerivWithinAt_rpow_epstein_one {k : ℝ} (hk : 0 < k) (τ : UpperHalfPlane) :
+    HasDerivWithinAt
+      (Function.update (fun s : ℝ ↦ k ^ s * ((s - 1) * UpperHalfPlane.epsteinZeta τ s)) 1
+        (Real.pi * k))
+      ((Real.log k * k) * Real.pi + Real.pi * Real.log k) (Set.Ioi 1) 1 := by
+  let F : ℝ → ℝ :=
+    Function.update (fun s ↦ k ^ s * ((s - 1) * UpperHalfPlane.epsteinZeta τ s)) 1
+      (Real.pi * k)
+  have hF (s : ℝ) (hs : 1 < s) :
+      F s = k ^ s * ((s - 1) * UpperHalfPlane.epsteinZeta τ s) :=
+    Function.update_of_ne hs.ne' _ _
+  have hF_one : F 1 = Real.pi * k := Function.update_self _ _ _
+  have hk_deriv : HasDerivAt (fun s : ℝ ↦ k ^ s) (Real.log k * 1 * k ^ (1 : ℝ)) 1 :=
+    (hasDerivAt_id (1 : ℝ)).const_rpow hk
+  have h_lim := ((hk_deriv.continuousAt.continuousWithinAt (s := Set.Ioi 1)).tendsto.mul
+    (UpperHalfPlane.tendsto_epsteinZeta_sub τ)).add
+    (((hasDerivWithinAt_iff_tendsto_slope' (by simp)).1 hk_deriv.hasDerivWithinAt).const_mul
+      Real.pi)
+  have h_eq : (fun s ↦ k ^ s * (UpperHalfPlane.epsteinZeta τ s - Real.pi / (s - 1)) +
+      Real.pi * slope (fun s : ℝ ↦ k ^ s) 1 s) =ᶠ[nhdsWithin 1 (Set.Ioi 1)] slope F 1 := by
+    filter_upwards [self_mem_nhdsWithin] with s (hs : 1 < s)
+    simp only [slope_def_field, hF s hs, hF_one, Real.rpow_one]
+    field [sub_ne_zero.2 hs.ne']
+  rw [hasDerivWithinAt_iff_tendsto_slope' (by simp)]
+  convert h_lim.congr' h_eq using 2
+  simp [Real.rpow_one, mul_comm]
+
 lemma New.kronecker_limit (L : PeriodPair) (k : ℝ) (hk : 0 < k) :
     ∃ F : ℝ → ℝ,
       -- (a) the value at 1
@@ -98,19 +127,9 @@ lemma New.kronecker_limit (L : PeriodPair) (k : ℝ) (hk : 0 < k) :
     Function.update_of_ne hs.ne' _ _
   have hF_one : F 1 = π * k := Function.update_self _ _ _
   refine ⟨F, hF_one, ?_, fun s hs ↦ e.hasSum_iff.1 ?_⟩
-  · -- the slope of `F` at `1` is `k ^ s (E s - π / (s - 1)) + π (k ^ s - k) / (s - 1)`
-    have hk_deriv : HasDerivAt (fun s : ℝ ↦ k ^ s) (Real.log k * 1 * k ^ (1 : ℝ)) 1 :=
-      (hasDerivAt_id (1 : ℝ)).const_rpow hk
-    have h_lim := ((hk_deriv.continuousAt.continuousWithinAt (s := Ioi 1)).tendsto.mul
-      (UpperHalfPlane.tendsto_epsteinZeta_sub τ)).add
-      (((hasDerivWithinAt_iff_tendsto_slope' (by simp)).1 hk_deriv.hasDerivWithinAt).const_mul π)
-    have h_eq : (fun s ↦ k ^ s * (E s - π / (s - 1)) + π * slope (fun s : ℝ ↦ k ^ s) 1 s)
-        =ᶠ[𝓝[>] 1] slope F 1 := by
-      filter_upwards [self_mem_nhdsWithin] with s (hs : 1 < s)
-      simp only [slope_def_field, hF s hs, hF_one, rpow_one]
-      field [sub_ne_zero.2 hs.ne']
-    rw [hasDerivWithinAt_iff_tendsto_slope' (by simp)]
-    convert h_lim.congr' h_eq using 2
+  · -- evaluate the right derivative at `1` via `hasDerivWithinAt_rpow_epstein_one`
+    convert (hasDerivWithinAt_rpow_epstein_one hk τ).congr
+      (fun y hy ↦ by simp [F, hE_eq y hy]) (by simp [F, hF_one]) using 1
     rw [hF_one, h_period, Real.log_div (by positivity) (by positivity),
       Real.log_div hA.ne' hk.ne', Real.log_pow, rpow_one]
     ring
