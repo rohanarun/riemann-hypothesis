@@ -395,36 +395,6 @@ private lemma exists_apply_eq_galUnitsRep_sub {κ : Gal(Ω/ℚ) → M} {s : Set 
     cyclotomicPowDirichlet_smul_eq_self g.property]
   · simp [mul_smul, ← map_nsmul, hκ_tors]
 
-/-- Let `z` be an element of `M`, let `b` be a basis of `O ∙ z` over `ZMod l`, and let `j ∈ ZMod l`.
-Suppose that for every unit `u` modulo `N l` the vector with coordinates `m i u * j` in the basis
-`b`, scaled by `u ^ e ψ(u)`, is `z`. Suppose also that each weighted sum `∑_u m i u u ^ e ψ(u)`
-kills a nonzero `c`, and that the totient of `N l` is a unit of `O`. Then `z = 0`. -/
-private lemma eq_zero_of_forall_smul_equivFun_symm_eq {z : M} [Module (ZMod l) (O ∙ z)]
-    (b : Module.Basis (Fin (Module.finrank (ZMod l) (O ∙ z))) (ZMod l) (O ∙ z))
-    (m : Fin (Module.finrank (ZMod l) (O ∙ z)) → (ZMod (N * l))ˣ → ℤ) (j : ZMod l)
-    (h_coords : ∀ u : (ZMod (N * l))ˣ,
-      (u.val.val ^ e * ψ u.val.val) • b.equivFun.symm (m · u * j) = z)
-    {Y : Type} [AddCommGroup Y] [Module O Y] {c : Y} (hc : c ≠ 0)
-    (h_kill : ∀ i : Fin (Module.finrank (ZMod l) (O ∙ z)),
-      (∑ u : (ZMod (N * l))ˣ, m i u * (u.val.val ^ e * ψ u.val.val : O)) • c = 0)
-    (h_totient : IsUnit ((N * l).totient : O)) :
-    z = 0 := by
-  -- The weighted sums kill `c ≠ 0`, so they lie in the maximal ideal. Summing `h_coords` over the
-  -- units `u` gives `t • z = φ(N l) • z` for some `t` in the maximal ideal.
-  obtain ⟨t, t_mem, ht⟩ : ∃ t ∈ maximalIdeal O,
-      t • z = ∑ i, (∑ u, m i u * (u.val.val ^ e * ψ u.val.val)) • ((j • b i : O ∙ z) : M) :=
-    mem_smul_span_singleton.1 <| sum_mem fun i _ ↦
-      (maximalIdeal O).smul_mem_smul (fun h ↦ hc (h.smul_eq_zero.1 (h_kill i))) (j • b i).prop
-  have unit : IsUnit (t - (N * l).totient) :=
-    by_contra fun h ↦ (sub_mem_iff_right _ t_mem).1 h h_totient
-  have sum_coords : ∑ u : (ZMod (N * l))ˣ,
-      (((u.val.val ^ e * ψ u.val.val) • b.equivFun.symm (m · u * j) : O ∙ z) : M) =
-        ∑ u : (ZMod (N * l))ˣ, z :=
-    sum_congr rfl fun u _ ↦ h_coords u
-  rw [← unit.smul_eq_zero, sub_smul, sub_eq_zero, ht]
-  simpa [smul_sum, sum_smul, sum_comm (γ := _ˣ), ← zsmul_eq_mul, Nat.cast_smul_eq_nsmul,
-    smul_comm (_ : O)] using sum_coords
-
 /-- Reconstruct `κ τ` from the weighted sum of `b.equivFun.symm (m · u * j)` using
 conjugation by `σ u` and the principal-unit property at `B`. -/
 private lemma smul_coord_equivFun_symm_eq_of_coboundary
@@ -473,6 +443,36 @@ private lemma smul_coord_equivFun_symm_eq_of_coboundary
         rw [← Nat.cast_smul_eq_nsmul O, smul_smul, mul_right_comm, ← pow_succ,
           cyclotomicPowDirichlet_smul cyc_u (hκ_tors _)]
     _ = κ τ := by simp [y, ↓κ_conj, smul_smul]
+
+/-- Let `z` be an element of `M`, let `b` be a basis of `O ∙ z` over `ZMod l`, and let `j ∈ ZMod l`.
+Suppose that for every unit `u` modulo `N l` the vector with coordinates `m i u * j` in the basis
+`b`, scaled by `u ^ e ψ(u)`, is `z`. Suppose also that each weighted sum `∑_u m i u u ^ e ψ(u)`
+kills a nonzero `c`, and that the totient of `N l` is a unit of `O`. Then `z = 0`. -/
+private lemma eq_zero_of_forall_smul_equivFun_symm_eq {z : M} [Module (ZMod l) (O ∙ z)]
+    (b : Module.Basis (Fin (Module.finrank (ZMod l) (O ∙ z))) (ZMod l) (O ∙ z))
+    (m : Fin (Module.finrank (ZMod l) (O ∙ z)) → (ZMod (N * l))ˣ → ℤ) (j : ZMod l)
+    (h_coords : ∀ u : (ZMod (N * l))ˣ,
+      (u.val.val ^ e * ψ u.val.val) • b.equivFun.symm (m · u * j) = z)
+    {Y : Type} [AddCommGroup Y] [Module O Y] {c : Y} (hc : c ≠ 0)
+    (h_kill : ∀ i : Fin (Module.finrank (ZMod l) (O ∙ z)),
+      (∑ u : (ZMod (N * l))ˣ, m i u * (u.val.val ^ e * ψ u.val.val : O)) • c = 0)
+    (h_totient : IsUnit ((N * l).totient : O)) :
+    z = 0 := by
+  -- The weighted sums kill `c ≠ 0`, so they lie in the maximal ideal. Summing `h_coords` over the
+  -- units `u` gives `t • z = φ(N l) • z` for some `t` in the maximal ideal.
+  obtain ⟨t, t_mem, ht⟩ : ∃ t ∈ maximalIdeal O,
+      t • z = ∑ i, (∑ u, m i u * (u.val.val ^ e * ψ u.val.val)) • ((j • b i : O ∙ z) : M) :=
+    mem_smul_span_singleton.1 <| sum_mem fun i _ ↦
+      (maximalIdeal O).smul_mem_smul (fun h ↦ hc (h.smul_eq_zero.1 (h_kill i))) (j • b i).prop
+  have unit : IsUnit (t - (N * l).totient) :=
+    by_contra fun h ↦ (sub_mem_iff_right _ t_mem).1 h h_totient
+  have sum_coords : ∑ u : (ZMod (N * l))ˣ,
+      (((u.val.val ^ e * ψ u.val.val) • b.equivFun.symm (m · u * j) : O ∙ z) : M) =
+        ∑ u : (ZMod (N * l))ˣ, z :=
+    sum_congr rfl fun u _ ↦ h_coords u
+  rw [← unit.smul_eq_zero, sub_smul, sub_eq_zero, ht]
+  simpa [smul_sum, sum_smul, sum_comm (γ := _ˣ), ← zsmul_eq_mul, Nat.cast_smul_eq_nsmul,
+    smul_comm (_ : O)] using sum_coords
 
 /-- Reciprocity modulo `l`, when the totient of `N l` is a unit of `O`. The space
 `component l e ψ ν` consists of cocycles `Gal(Ω/ℚ) → O/l^ν` for `(cyc^e ψ)⁻¹` under local
