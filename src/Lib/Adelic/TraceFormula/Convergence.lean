@@ -206,11 +206,12 @@ lemma majorant_le_pow_mul {B : ℕ} {φ : Gf E n → ℂ} {A j : ℕ} (hB : A + 
   · simp [majorant, hφ]
   set N : ℝ := ∏ w : InfinitePlace E, ‖((y.1 w : GL n ℂ) : Matrix n n ℂ)‖
   have hN : 1 ≤ N := (le_prod_opNorm y.1).1
-  have h_gain : (N ^ B)⁻¹ ≤ r ^ j * (N ^ A)⁻¹ :=
-    calc (N ^ B)⁻¹ ≤ (r * N) ^ j * (N ^ (A + j))⁻¹ :=
-          (inv_anti₀ (by positivity) (pow_le_pow_right₀ hN hB)).trans
-            (le_mul_of_one_le_left (by positivity) (one_le_pow₀ (hr hφ)))
-      _ = r ^ j * (N ^ A)⁻¹ := by field_simp; ring
+  have hN_pos : 0 < N := one_pos.trans_le hN
+  have h_gain : (N ^ B)⁻¹ ≤ r ^ j * (N ^ A)⁻¹ := by
+    refine ((inv_anti₀ (by positivity) (pow_le_pow_right₀ hN hB)).trans
+      (le_mul_of_one_le_left (by positivity) (one_le_pow₀ (hr hφ)))).trans_eq ?_
+    rw [pow_add, mul_inv, mul_pow, mul_assoc, mul_left_comm ((N ^ j)⁻¹),
+      mul_inv_cancel₀ (pow_ne_zero j hN_pos.ne'), mul_one]
   simpa [majorant, mul_left_comm] using mul_le_mul_of_nonneg_left h_gain (norm_nonneg (φ y.2))
 
 
