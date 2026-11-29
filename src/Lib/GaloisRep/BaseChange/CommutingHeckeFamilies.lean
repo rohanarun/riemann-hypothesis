@@ -287,6 +287,7 @@ lemma indicator_subgroup_mul_left {k g : G} :
 `f`, then the Hecke sum `∑ q : G' ⧸ J, F q • π (a q)` composed with `T` is the operator of the
 function `φ` obtained from `f` by the same sum of left translations. The hypothesis `s` says that
 the Hecke sum keeps the `K`-fixed vectors. -/
+/-- Product identity for `heckeFun` under `IsOperatorOf`. -/
 lemma IsOperatorOf.heckeFun_mul {φ : G → ℂ} {a : G' →* G}
     {s : ∀ x ∈ levelSpace π K, (heckeFun (MonoidHom.comp π a) J F) x ∈ levelSpace π K}
     (hF : HasFiniteCosets J F) (hφ : φ = heckeFun (leftTranslation.comp a) J F f)
