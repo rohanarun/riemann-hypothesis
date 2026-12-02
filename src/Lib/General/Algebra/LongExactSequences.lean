@@ -152,11 +152,19 @@ def BijectiveUpTo (r : ℕ) : Prop :=
 
 variable {f}
 
-lemma BijectiveUpTo.injective (h : BijectiveUpTo f r) (hn : 2 * n < r) : Function.Injective (f n) :=
+namespace BijectiveUpTo
+
+variable (h : BijectiveUpTo f r)
+
+include h in
+lemma injective (hn : 2 * n < r) : Function.Injective (f n) :=
   (h n).1 hn
 
-lemma BijectiveUpTo.surjective (h : BijectiveUpTo f r) (hn : 2 * n + 1 < r) : Surjective (f n) :=
+include h in
+lemma surjective (hn : 2 * n + 1 < r) : Surjective (f n) :=
   (h n).2 hn
+
+end BijectiveUpTo
 
 lemma allBijective_iff_forall_bijectiveUpTo : AllBijective f ↔ ∀ r : ℕ, BijectiveUpTo f r :=
   -- for the converse, the first 2n + 2 conditions contain both conditions on f n
