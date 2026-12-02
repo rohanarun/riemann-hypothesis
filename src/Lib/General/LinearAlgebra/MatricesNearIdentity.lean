@@ -49,7 +49,7 @@ lemma New.hasDerivAt_det_of_eq_one {n : Type*} [Fintype n] [DecidableEq n] {γ :
   refine ((D.hasFDerivAt _).comp_hasDerivAt s hγ_deriv).congr_deriv ?_
   -- Its derivative at `1` replaces one row of `1` at a time by that row of `Y`; this gives `Y i i`.
   calc D.linearDeriv (γ s) Y = ∑ i, ((γ s).updateRow i (Y i)).det := sum_apply ..
-    _ = Y.trace := by simp [hγ_one, ← Matrix.cramer_transpose_apply, Matrix.trace]
+    _ = Y.trace := by rw [hγ_one]; simp [← Matrix.cramer_transpose_apply, Matrix.trace]
 
 /-!
 ## Matrices near the identity in the Hilbert–Schmidt norm
