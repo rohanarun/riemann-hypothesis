@@ -259,16 +259,14 @@ private lemma AnalyticFamily.exists_analytic_smul_lagrangianTheta (f : AnalyticF
     have h_pos (x : BallFibre E D.Index) (hx : x ≠ 0) :
       0 < ((f.torus b₀).automorphyForm x (Q b₀ x)).re := by
       simp [Q, re_pos, hx]
-    -- `hQ_an` is not in scope here after moving it to `exists_analytic_thetaCoord`.
-    have hQw_an : AnalyticAt ℂ (fun p : BallBase D.Index × BallFibre E D.Index ↦ Q p.1 w)
-        (b₀, z) :=
-      (f.analyticAt b₀ hb₀ ((f.torus b₀).realEquiv.symm w)).comp_of_eq analyticAt_fst rfl
-    let g1 : BallBase D.Index × BallFibre E D.Index → BallFibre E D.Index :=
-      fun p ↦ p.2 - Q p.1 w
-    have hg1 : AnalyticAt ℂ g1 (b₀, z) := analyticAt_snd.sub hQw_an
+    have hQ_an (y : RealVectors E D.Index) (x : BallFibre E D.Index) :
+        AnalyticAt ℂ (fun p : BallBase D.Index × BallFibre E D.Index ↦ (f.torus p.1).realEquiv y)
+          (b₀, x) :=
+      (f.analyticAt b₀ hb₀ y).comp_of_eq analyticAt_fst rfl
     have h_param : AnalyticAt ℂ (fun p ↦ (p.1, (f.torus b₀).automorphyForm w, p.2 - Q p.1 w, p.2))
-      (b₀, z) :=
-      analyticAt_fst.prod (analyticAt_const.prod (hg1.prod analyticAt_snd))
+        (b₀, z) := by
+      dsimp [Q]
+      fun_prop
     -- A theta series with positive quadratic part is analytic in all its parameters.
     obtain ⟨-, h_sum_an⟩ :=
       (f.torus b₀).isAppellHumbert_latticeOver_lagrangian.summable_and_analyticAt_tsum hQ h_pos
