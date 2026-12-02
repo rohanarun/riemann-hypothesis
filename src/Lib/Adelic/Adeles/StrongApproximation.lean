@@ -589,6 +589,7 @@ lemma IsDualFamily.quotMean_stdAddChar_mul_integral {E : Type*} [Field E] [Numbe
   -- exchange the mean over `z` and the integral over `x`, then apply `h_shift`
   simp only [ψ, quotMean, mk_add, out_eq'] at h_shift ⊢
   simp only [← integral_const_mul, ← mul_assoc]
+  -- Swap the iterated integral before pulling out the inner constant factor.
   rw [integral_integral_swap h_int]
   simp only [integral_mul_const, h_shift]
 
